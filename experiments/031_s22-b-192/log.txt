@@ -1,0 +1,50 @@
+
+===== 2026-11-29T17:20:46+00:00  .venv/python scripts/aihub_run.py --exp s22-b-192 --title 'QuickGELU-trained B at 192 px on the S22' --question 'How much S22 latency does 192 px internal resolution save for QuickGELU-trained B (025), and does its accuracy hold on the phone?' --models 'mobileclip2-b+gelusig@192#checkpoints/025_ft-b-gelusig/model.pt' --profile-runs 3
+[experiment 031_s22-b-192] QuickGELU-trained B at 192 px on the S22
+device=Samsung Galaxy S22 (Family)  datasets={'image': 'd9plzqzd2', 'text': 'd95pj8jz2'}
+exporting mobileclip2-b+gelusig@192#checkpoints/025_ft-b-gelusig/model.pt ...
+compile mobileclip2-b_gelusig_192_checkpoints_025_ft-b-gelusig_model.pt/image: https://workbench.aihub.qualcomm.com/jobs/j5w0yq0mp/
+compile mobileclip2-b_gelusig_192_checkpoints_025_ft-b-gelusig_model.pt/text: https://workbench.aihub.qualcomm.com/jobs/jg97ow785/
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+mobileclip2-b+gelusig@192#checkpoints/025_ft-b-gelusig/model.pt img 9.357 + txt 2.787 = 12.144 ms VALID | device sample R@10 91.64 (local 91.64) | fidelity img/txt min 0.9995/1.0000

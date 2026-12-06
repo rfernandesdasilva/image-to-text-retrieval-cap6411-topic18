@@ -1,0 +1,18 @@
+
+===== 2026-11-30T01:41:02+00:00  .venv/python scripts/eval_local.py --final --data test --exp test-fold-final --title 'Held-out test fold, scored once (final models)' --question 'On the held-out RefCOCO test fold, never used before, do the final models keep their validation ranking? Pre-registered entries: submission 025 (seeds 028/032 for spread), pruned+KD 036, S0 entry 034 (015 for reference), baseline clip-b16.' --models clip-b16 'mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig#checkpoints/028_ft-b-gelusig-seed1/model.pt' 'mobileclip2-b+gelusig#checkpoints/032_ft-b-gelusig-seed2/model.pt' 'mobileclip2-b+gelusig+drop5x10#checkpoints/036_kd-b-gelusig-prune10/model.pt' 'mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt' 'mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt' --no-timing
+[experiment 042_test-fold-final] Held-out test fold, scored once (final models)
+refcoco_test/fold0: 300 images, 1490 captions
+clip-b16               test       fracR@10= 30.75 [ 27.3, 34.4] n=300
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt test       fracR@10= 57.72 [ 54.3, 61.0] n=300
+mobileclip2-b+gelusig#checkpoints/028_ft-b-gelusig-seed1/model.pt test       fracR@10= 57.05 [ 53.4, 60.5] n=300
+mobileclip2-b+gelusig#checkpoints/032_ft-b-gelusig-seed2/model.pt test       fracR@10= 56.76 [ 53.3, 60.1] n=300
+mobileclip2-b+gelusig+drop5x10#checkpoints/036_kd-b-gelusig-prune10/model.pt test       fracR@10= 57.07 [ 53.5, 60.7] n=300
+mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt test       fracR@10= 53.68 [ 50.1, 57.1] n=300
+mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt test       fracR@10= 54.35 [ 50.9, 57.7] n=300
+paired deltas vs clip-b16 on test:
+  * mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt +26.97 pts  (95% CI +23.2 .. +30.7)
+  * mobileclip2-b+gelusig#checkpoints/028_ft-b-gelusig-seed1/model.pt +26.30 pts  (95% CI +22.4 .. +30.2)
+  * mobileclip2-b+gelusig#checkpoints/032_ft-b-gelusig-seed2/model.pt +26.01 pts  (95% CI +22.4 .. +29.7)
+  * mobileclip2-b+gelusig+drop5x10#checkpoints/036_kd-b-gelusig-prune10/model.pt +26.32 pts  (95% CI +22.5 .. +30.1)
+  * mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt +22.93 pts  (95% CI +19.1 .. +26.7)
+  * mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt +23.60 pts  (95% CI +19.7 .. +27.3)

@@ -1,0 +1,18 @@
+
+===== 2026-12-06T18:18:23+00:00  .venv/python scripts/eval_local.py --final --data test --exp test-fold-addendum --title 'Held-out test fold addendum: true QuickGELU baseline and distilled 192-px model' --question 'How do the corrected true QuickGELU CLIP baseline (clip-b16-qgelu, clip-b16-qgelu-norm) and the newly added recovery-distilled B+QuickGELU@192 (045, pre-registered from validation) score on the held-out test fold alongside exp 042 models?' --models clip-b16-qgelu clip-b16-qgelu-norm clip-b16 'mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig@192#checkpoints/045_kd-b-gelusig-192/model.pt' 'mobileclip2-b+gelusig+drop5x10#checkpoints/036_kd-b-gelusig-prune10/model.pt' 'mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt' --no-timing
+[experiment 050_test-fold-addendum] Held-out test fold addendum: true QuickGELU baseline and distilled 192-px model
+refcoco_test/fold0: 300 images, 1490 captions
+clip-b16-qgelu         test       fracR@10= 31.73 [ 28.6, 35.0] n=300
+clip-b16-qgelu-norm    test       fracR@10= 33.80 [ 30.5, 37.3] n=300
+clip-b16               test       fracR@10= 30.75 [ 27.3, 34.4] n=300
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt test       fracR@10= 57.72 [ 54.3, 61.0] n=300
+mobileclip2-b+gelusig@192#checkpoints/045_kd-b-gelusig-192/model.pt test       fracR@10= 58.80 [ 55.3, 62.1] n=300
+mobileclip2-b+gelusig+drop5x10#checkpoints/036_kd-b-gelusig-prune10/model.pt test       fracR@10= 57.07 [ 53.5, 60.7] n=300
+mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt test       fracR@10= 53.68 [ 50.1, 57.1] n=300
+paired deltas vs clip-b16-qgelu on test:
+  * clip-b16-qgelu-norm    +2.07 pts  (95% CI +0.0 .. +4.1)
+    clip-b16               -0.98 pts  (95% CI -2.9 .. +0.9)
+  * mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt +25.99 pts  (95% CI +22.3 .. +29.8)
+  * mobileclip2-b+gelusig@192#checkpoints/045_kd-b-gelusig-192/model.pt +27.07 pts  (95% CI +23.5 .. +30.8)
+  * mobileclip2-b+gelusig+drop5x10#checkpoints/036_kd-b-gelusig-prune10/model.pt +25.34 pts  (95% CI +21.6 .. +29.2)
+  * mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt +21.95 pts  (95% CI +18.4 .. +25.5)

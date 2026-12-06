@@ -1,0 +1,25 @@
+
+===== 2026-12-06T18:17:18+00:00  .venv/python scripts/eval_local.py --exp compare-catbatch --title 'Category-grouped hard-negative batching vs uniform random batching (FP32)' --question 'Does category-grouped batching (047) beat uniform random batching (025) on refcocog, grouped, or sample in FP32?' --models 'mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig#checkpoints/047_ft-b-gelusig-catbatch/model.pt' --data refcocog grouped sample --no-timing
+[experiment 048_compare-catbatch] Category-grouped hard-negative batching vs uniform random batching (FP32)
+refcocog_val/fold0: 300 images, 691 captions
+refcocog_val/fold1: 300 images, 658 captions
+refcocog_val/fold2: 300 images, 692 captions
+refcocog_val/fold3: 300 images, 698 captions
+refcocog_val/fold4: 300 images, 718 captions
+grouped_val/fold0: 300 images, 1219 captions
+grouped_val/fold1: 300 images, 1236 captions
+grouped_val/fold2: 300 images, 1210 captions
+grouped_val/fold3: 300 images, 1209 captions
+lpcvc_sample: 56 images, 211 captions
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt refcocog   fracR@10= 87.34 [ 85.9, 88.6] n=1500 folds 86.4-88.5
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt grouped    fracR@10= 68.10 [ 66.6, 69.7] n=1200 folds 67.5-69.2
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt sample     fracR@10= 90.74 [ 84.8, 95.7] n=56
+mobileclip2-b+gelusig#checkpoints/047_ft-b-gelusig-catbatch/model.pt refcocog   fracR@10= 86.10 [ 84.7, 87.5] n=1500 folds 84.8-87.4
+mobileclip2-b+gelusig#checkpoints/047_ft-b-gelusig-catbatch/model.pt grouped    fracR@10= 66.30 [ 64.7, 67.9] n=1200 folds 65.1-67.3
+mobileclip2-b+gelusig#checkpoints/047_ft-b-gelusig-catbatch/model.pt sample     fracR@10= 90.85 [ 84.9, 96.0] n=56
+paired deltas vs mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt on refcocog:
+  * mobileclip2-b+gelusig#checkpoints/047_ft-b-gelusig-catbatch/model.pt -1.23 pts  (95% CI -2.1 .. -0.4)
+paired deltas vs mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt on grouped:
+  * mobileclip2-b+gelusig#checkpoints/047_ft-b-gelusig-catbatch/model.pt -1.79 pts  (95% CI -2.6 .. -0.9)
+paired deltas vs mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt on sample:
+    mobileclip2-b+gelusig#checkpoints/047_ft-b-gelusig-catbatch/model.pt +0.10 pts  (95% CI -2.2 .. +2.3)

@@ -1,0 +1,95 @@
+
+===== 2026-11-29T16:53:25+00:00  .venv/python scripts/aihub_run.py --exp s22-ft-b-gelusig --title 'QuickGELU-trained B on the S22' --question 'Does B fine-tuned with QuickGELU in place (025) keep the 12% S22 speedup and its accuracy on the phone, against a same-session erf control (010)?' --models 'mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b#checkpoints/010_ft-b-contrastive/model.pt' --profile-runs 3
+[experiment 026_s22-ft-b-gelusig] QuickGELU-trained B on the S22
+device=Samsung Galaxy S22 (Family)  datasets={'image': 'd9plzqzd2', 'text': 'd95pj8jz2'}
+exporting mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt ...
+compile mobileclip2-b_gelusig_checkpoints_025_ft-b-gelusig_model.pt/image: https://workbench.aihub.qualcomm.com/jobs/jgzqzryog/
+compile mobileclip2-b_gelusig_checkpoints_025_ft-b-gelusig_model.pt/text: https://workbench.aihub.qualcomm.com/jobs/j5w0yqz3p/
+compile mobileclip2-b_checkpoints_010_ft-b-contrastive_model.pt/image: https://workbench.aihub.qualcomm.com/jobs/jp1koe18g/
+compile mobileclip2-b_checkpoints_010_ft-b-contrastive_model.pt/text: https://workbench.aihub.qualcomm.com/jobs/jgdy6o4rg/
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt img 12.605 + txt 2.766 = 15.371 ms VALID | device sample R@10 90.74 (local 90.74) | fidelity img/txt min 1.0000/1.0000
+mobileclip2-b#checkpoints/010_ft-b-contrastive/model.pt img 14.181 + txt 3.222 = 17.403 ms VALID | device sample R@10 91.37 (local 91.37) | fidelity img/txt min 0.9999/1.0000

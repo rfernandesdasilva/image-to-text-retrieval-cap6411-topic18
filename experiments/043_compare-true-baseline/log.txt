@@ -1,0 +1,49 @@
+
+===== 2026-12-06T17:31:05+00:00  .venv/python scripts/eval_local.py --exp compare-true-baseline --title 'True QuickGELU CLIP baseline vs erf CLIP and final models (FP32)' --question 'How do the final models compare against the true official OpenAI CLIP ViT-B/16 (QuickGELU) baseline vs the historical erf-GELU CLIP baseline?' --models clip-b16-qgelu clip-b16-qgelu-norm clip-b16 'mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop5x10#checkpoints/036_kd-b-gelusig-prune10/model.pt' 'mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt' --data refcocog grouped sample --no-timing
+[experiment 043_compare-true-baseline] True QuickGELU CLIP baseline vs erf CLIP and final models (FP32)
+refcocog_val/fold0: 300 images, 691 captions
+refcocog_val/fold1: 300 images, 658 captions
+refcocog_val/fold2: 300 images, 692 captions
+refcocog_val/fold3: 300 images, 698 captions
+refcocog_val/fold4: 300 images, 718 captions
+grouped_val/fold0: 300 images, 1219 captions
+grouped_val/fold1: 300 images, 1236 captions
+grouped_val/fold2: 300 images, 1210 captions
+grouped_val/fold3: 300 images, 1209 captions
+lpcvc_sample: 56 images, 211 captions
+clip-b16-qgelu         refcocog   fracR@10= 63.94 [ 62.0, 65.9] n=1500 folds 62.2-68.6
+clip-b16-qgelu         grouped    fracR@10= 40.23 [ 38.5, 41.9] n=1200 folds 39.4-40.7
+clip-b16-qgelu         sample     fracR@10= 86.89 [ 79.7, 93.0] n=56
+clip-b16-qgelu-norm    refcocog   fracR@10= 65.72 [ 63.8, 67.7] n=1500 folds 64.3-68.0
+clip-b16-qgelu-norm    grouped    fracR@10= 41.76 [ 40.1, 43.4] n=1200 folds 40.5-42.7
+clip-b16-qgelu-norm    sample     fracR@10= 87.28 [ 79.9, 93.7] n=56
+clip-b16               refcocog   fracR@10= 63.19 [ 61.2, 65.2] n=1500 folds 61.0-67.8
+clip-b16               grouped    fracR@10= 39.72 [ 37.9, 41.5] n=1200 folds 38.4-41.2
+clip-b16               sample     fracR@10= 87.35 [ 80.6, 93.4] n=56
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt refcocog   fracR@10= 87.34 [ 85.9, 88.6] n=1500 folds 86.4-88.5
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt grouped    fracR@10= 68.10 [ 66.6, 69.7] n=1200 folds 67.5-69.2
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt sample     fracR@10= 90.74 [ 84.8, 95.7] n=56
+mobileclip2-b+gelusig+drop5x10#checkpoints/036_kd-b-gelusig-prune10/model.pt refcocog   fracR@10= 85.28 [ 83.8, 86.7] n=1500 folds 84.0-86.1
+mobileclip2-b+gelusig+drop5x10#checkpoints/036_kd-b-gelusig-prune10/model.pt grouped    fracR@10= 65.75 [ 64.2, 67.4] n=1200 folds 64.8-67.0
+mobileclip2-b+gelusig+drop5x10#checkpoints/036_kd-b-gelusig-prune10/model.pt sample     fracR@10= 91.19 [ 85.3, 96.1] n=56
+mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt refcocog   fracR@10= 81.89 [ 80.3, 83.5] n=1500 folds 79.4-84.7
+mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt grouped    fracR@10= 61.89 [ 60.3, 63.6] n=1200 folds 60.6-63.1
+mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt sample     fracR@10= 90.67 [ 85.2, 95.5] n=56
+paired deltas vs clip-b16-qgelu on refcocog:
+  * clip-b16-qgelu-norm    +1.78 pts  (95% CI +0.5 .. +3.0)
+    clip-b16               -0.74 pts  (95% CI -1.9 .. +0.4)
+  * mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt +23.40 pts  (95% CI +21.5 .. +25.4)
+  * mobileclip2-b+gelusig+drop5x10#checkpoints/036_kd-b-gelusig-prune10/model.pt +21.35 pts  (95% CI +19.5 .. +23.3)
+  * mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt +17.96 pts  (95% CI +16.1 .. +19.9)
+paired deltas vs clip-b16-qgelu on grouped:
+  * clip-b16-qgelu-norm    +1.53 pts  (95% CI +0.5 .. +2.5)
+    clip-b16               -0.51 pts  (95% CI -1.5 .. +0.5)
+  * mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt +27.87 pts  (95% CI +26.1 .. +29.6)
+  * mobileclip2-b+gelusig+drop5x10#checkpoints/036_kd-b-gelusig-prune10/model.pt +25.52 pts  (95% CI +23.7 .. +27.3)
+  * mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt +21.66 pts  (95% CI +19.9 .. +23.5)
+paired deltas vs clip-b16-qgelu on sample:
+    clip-b16-qgelu-norm    +0.39 pts  (95% CI -1.2 .. +2.2)
+    clip-b16               +0.46 pts  (95% CI -1.4 .. +2.5)
+  * mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt +3.85 pts  (95% CI +1.0 .. +7.4)
+  * mobileclip2-b+gelusig+drop5x10#checkpoints/036_kd-b-gelusig-prune10/model.pt +4.30 pts  (95% CI +1.2 .. +8.1)
+  * mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt +3.78 pts  (95% CI +0.9 .. +7.4)

@@ -1,0 +1,37 @@
+
+===== 2026-11-30T00:14:30+00:00  .venv/python scripts/eval_local.py --exp compare-seeds-b-gelusig --title 'Seed variance of QuickGELU B vs the official baseline (FP32)' --question 'Do all three training seeds of QuickGELU B (025, 028, 032) beat the official baseline, and how large is the seed spread?' --models clip-b16 'mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig#checkpoints/028_ft-b-gelusig-seed1/model.pt' 'mobileclip2-b+gelusig#checkpoints/032_ft-b-gelusig-seed2/model.pt' --data refcocog grouped sample --no-timing
+[experiment 040_compare-seeds-b-gelusig] Seed variance of QuickGELU B vs the official baseline (FP32)
+refcocog_val/fold0: 300 images, 691 captions
+refcocog_val/fold1: 300 images, 658 captions
+refcocog_val/fold2: 300 images, 692 captions
+refcocog_val/fold3: 300 images, 698 captions
+refcocog_val/fold4: 300 images, 718 captions
+grouped_val/fold0: 300 images, 1219 captions
+grouped_val/fold1: 300 images, 1236 captions
+grouped_val/fold2: 300 images, 1210 captions
+grouped_val/fold3: 300 images, 1209 captions
+lpcvc_sample: 56 images, 211 captions
+clip-b16               refcocog   fracR@10= 63.19 [ 61.2, 65.2] n=1500 folds 61.0-67.8
+clip-b16               grouped    fracR@10= 39.72 [ 37.9, 41.5] n=1200 folds 38.4-41.2
+clip-b16               sample     fracR@10= 87.35 [ 80.6, 93.4] n=56
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt refcocog   fracR@10= 87.34 [ 85.9, 88.6] n=1500 folds 86.4-88.5
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt grouped    fracR@10= 68.10 [ 66.6, 69.7] n=1200 folds 67.5-69.2
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt sample     fracR@10= 90.74 [ 84.8, 95.7] n=56
+mobileclip2-b+gelusig#checkpoints/028_ft-b-gelusig-seed1/model.pt refcocog   fracR@10= 87.24 [ 85.9, 88.6] n=1500 folds 85.3-89.4
+mobileclip2-b+gelusig#checkpoints/028_ft-b-gelusig-seed1/model.pt grouped    fracR@10= 67.82 [ 66.3, 69.4] n=1200 folds 67.3-68.7
+mobileclip2-b+gelusig#checkpoints/028_ft-b-gelusig-seed1/model.pt sample     fracR@10= 92.05 [ 86.4, 97.0] n=56
+mobileclip2-b+gelusig#checkpoints/032_ft-b-gelusig-seed2/model.pt refcocog   fracR@10= 86.99 [ 85.6, 88.3] n=1500 folds 86.0-88.4
+mobileclip2-b+gelusig#checkpoints/032_ft-b-gelusig-seed2/model.pt grouped    fracR@10= 67.34 [ 65.8, 68.9] n=1200 folds 66.5-67.9
+mobileclip2-b+gelusig#checkpoints/032_ft-b-gelusig-seed2/model.pt sample     fracR@10= 92.34 [ 86.5, 97.2] n=56
+paired deltas vs clip-b16 on refcocog:
+  * mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt +24.15 pts  (95% CI +22.2 .. +26.1)
+  * mobileclip2-b+gelusig#checkpoints/028_ft-b-gelusig-seed1/model.pt +24.05 pts  (95% CI +22.1 .. +26.0)
+  * mobileclip2-b+gelusig#checkpoints/032_ft-b-gelusig-seed2/model.pt +23.80 pts  (95% CI +21.8 .. +25.8)
+paired deltas vs clip-b16 on grouped:
+  * mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt +28.38 pts  (95% CI +26.6 .. +30.2)
+  * mobileclip2-b+gelusig#checkpoints/028_ft-b-gelusig-seed1/model.pt +28.10 pts  (95% CI +26.3 .. +29.9)
+  * mobileclip2-b+gelusig#checkpoints/032_ft-b-gelusig-seed2/model.pt +27.63 pts  (95% CI +25.9 .. +29.4)
+paired deltas vs clip-b16 on sample:
+  * mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt +3.39 pts  (95% CI +1.5 .. +5.7)
+  * mobileclip2-b+gelusig#checkpoints/028_ft-b-gelusig-seed1/model.pt +4.70 pts  (95% CI +1.5 .. +8.5)
+  * mobileclip2-b+gelusig#checkpoints/032_ft-b-gelusig-seed2/model.pt +4.99 pts  (95% CI +2.1 .. +8.2)

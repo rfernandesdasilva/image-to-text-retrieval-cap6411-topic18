@@ -1,0 +1,56 @@
+
+===== 2026-11-29T17:20:36+00:00  .venv/python scripts/eval_local.py --exp resolution-finetuned --title 'Lower input resolution on the fine-tuned models (no retraining)' --question 'How much accuracy do fine-tuned S0 and QuickGELU-trained B lose at 192 px internal resolution (no retraining)?' --models 'mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt' 'mobileclip2-s0@192#checkpoints/015_ft-s0-contrastive/model.pt' 'mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig@192#checkpoints/025_ft-b-gelusig/model.pt' --data refcocog grouped sample --no-timing
+[experiment 030_resolution-finetuned] Lower input resolution on the fine-tuned models (no retraining)
+refcocog_val/fold0: 300 images, 691 captions
+refcocog_val/fold1: 300 images, 658 captions
+refcocog_val/fold2: 300 images, 692 captions
+refcocog_val/fold3: 300 images, 698 captions
+refcocog_val/fold4: 300 images, 718 captions
+grouped_val/fold0: 300 images, 1219 captions
+grouped_val/fold1: 300 images, 1236 captions
+grouped_val/fold2: 300 images, 1210 captions
+grouped_val/fold3: 300 images, 1209 captions
+lpcvc_sample: 56 images, 211 captions
+mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt refcocog   fracR@10= 82.26 [ 80.7, 83.8] n=1500 folds 80.0-84.2
+mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt grouped    fracR@10= 62.65 [ 60.9, 64.3] n=1200 folds 61.4-64.4
+mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt sample     fracR@10= 90.71 [ 85.1, 95.6] n=56
+mobileclip2-s0@192#checkpoints/015_ft-s0-contrastive/model.pt refcocog   fracR@10= 78.95 [ 77.3, 80.6] n=1500 folds 76.4-81.5
+mobileclip2-s0@192#checkpoints/015_ft-s0-contrastive/model.pt grouped    fracR@10= 58.28 [ 56.5, 60.1] n=1200 folds 57.1-59.0
+mobileclip2-s0@192#checkpoints/015_ft-s0-contrastive/model.pt sample     fracR@10= 90.76 [ 84.9, 95.8] n=56
+
+===== 2026-11-29T22:29:32+00:00  .venv/python scripts/eval_local.py --exp resolution-finetuned --title 'Lower input resolution on the fine-tuned models (no retraining)' --question 'How much accuracy do fine-tuned S0 and QuickGELU-trained B lose at 192 px internal resolution (no retraining)?' --models 'mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt' 'mobileclip2-s0@192#checkpoints/015_ft-s0-contrastive/model.pt' 'mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig@192#checkpoints/025_ft-b-gelusig/model.pt' --data refcocog grouped sample --no-timing
+[experiment 030_resolution-finetuned] Lower input resolution on the fine-tuned models (no retraining)
+refcocog_val/fold0: 300 images, 691 captions
+refcocog_val/fold1: 300 images, 658 captions
+refcocog_val/fold2: 300 images, 692 captions
+refcocog_val/fold3: 300 images, 698 captions
+refcocog_val/fold4: 300 images, 718 captions
+grouped_val/fold0: 300 images, 1219 captions
+grouped_val/fold1: 300 images, 1236 captions
+grouped_val/fold2: 300 images, 1210 captions
+grouped_val/fold3: 300 images, 1209 captions
+lpcvc_sample: 56 images, 211 captions
+mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt refcocog   fracR@10= 82.26 [ 80.7, 83.8] n=1500 folds 80.0-84.2
+mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt grouped    fracR@10= 62.65 [ 60.9, 64.3] n=1200 folds 61.4-64.4
+mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt sample     fracR@10= 90.71 [ 85.1, 95.6] n=56
+mobileclip2-s0@192#checkpoints/015_ft-s0-contrastive/model.pt refcocog   fracR@10= 78.95 [ 77.3, 80.6] n=1500 folds 76.4-81.5
+mobileclip2-s0@192#checkpoints/015_ft-s0-contrastive/model.pt grouped    fracR@10= 58.28 [ 56.5, 60.1] n=1200 folds 57.1-59.0
+mobileclip2-s0@192#checkpoints/015_ft-s0-contrastive/model.pt sample     fracR@10= 90.76 [ 84.9, 95.8] n=56
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt refcocog   fracR@10= 87.34 [ 85.9, 88.6] n=1500 folds 86.4-88.5
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt grouped    fracR@10= 68.10 [ 66.6, 69.7] n=1200 folds 67.5-69.2
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt sample     fracR@10= 90.74 [ 84.8, 95.7] n=56
+mobileclip2-b+gelusig@192#checkpoints/025_ft-b-gelusig/model.pt refcocog   fracR@10= 86.42 [ 85.0, 87.8] n=1500 folds 84.6-87.2
+mobileclip2-b+gelusig@192#checkpoints/025_ft-b-gelusig/model.pt grouped    fracR@10= 66.81 [ 65.2, 68.5] n=1200 folds 65.8-67.5
+mobileclip2-b+gelusig@192#checkpoints/025_ft-b-gelusig/model.pt sample     fracR@10= 91.64 [ 85.8, 96.6] n=56
+paired deltas vs mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt on refcocog:
+  * mobileclip2-s0@192#checkpoints/015_ft-s0-contrastive/model.pt -3.31 pts  (95% CI -4.5 .. -2.2)
+  * mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt +5.08 pts  (95% CI +3.8 .. +6.4)
+  * mobileclip2-b+gelusig@192#checkpoints/025_ft-b-gelusig/model.pt +4.16 pts  (95% CI +2.9 .. +5.4)
+paired deltas vs mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt on grouped:
+  * mobileclip2-s0@192#checkpoints/015_ft-s0-contrastive/model.pt -4.37 pts  (95% CI -5.5 .. -3.2)
+  * mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt +5.45 pts  (95% CI +4.2 .. +6.7)
+  * mobileclip2-b+gelusig@192#checkpoints/025_ft-b-gelusig/model.pt +4.16 pts  (95% CI +2.9 .. +5.4)
+paired deltas vs mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt on sample:
+    mobileclip2-s0@192#checkpoints/015_ft-s0-contrastive/model.pt +0.04 pts  (95% CI -1.2 .. +1.4)
+    mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt +0.03 pts  (95% CI -1.6 .. +1.7)
+    mobileclip2-b+gelusig@192#checkpoints/025_ft-b-gelusig/model.pt +0.92 pts  (95% CI -1.3 .. +3.3)

@@ -1,0 +1,26 @@
+
+===== 2026-11-29T23:36:44+00:00  .venv/python scripts/train.py --exp ft-b-gelusig-prune8 --student mobileclip2-b --flags gelusig drop3x5x6x10 --init checkpoints/025_ft-b-gelusig/model.pt --eval-data refcocog grouped sample --title 'Depth-pruned B: 12 -> 8 image blocks (drop 3x5x6x10), fine-tuned from 025' --question 'How much accuracy does B keep with 8 of 12 image blocks after a short fine-tune, and how much S22 latency does it save?'
+[experiment 035_ft-b-gelusig-prune8] Depth-pruned B: 12 -> 8 image blocks (drop 3x5x6x10), fine-tuned from 025
+train: 15905 images, 65306 unique captions (4.81/img), data sha 2933cfea0ab799ee
+epoch 0 (pretrained): refcocog=16.78  grouped=11.23  sample=47.11
+  step 20/310 loss 2.5087 con 2.5087 dist 0.0000 lr 6.77e-06 294s
+  step 40/310 loss 2.0730 con 2.0730 dist 0.0000 lr 9.97e-06 545s
+  step 60/310 loss 1.8552 con 1.8552 dist 0.0000 lr 9.74e-06 761s
+epoch 1: loss 2.4074  refcocog=71.27  grouped=51.29  sample=88.11  (766s)
+  step 80/310 loss 1.6430 con 1.6430 dist 0.0000 lr 9.26e-06 785s
+  step 100/310 loss 1.5500 con 1.5500 dist 0.0000 lr 8.57e-06 804s
+  step 120/310 loss 1.6615 con 1.6615 dist 0.0000 lr 7.69e-06 823s
+epoch 2: loss 1.5521  refcocog=74.13  grouped=54.08  sample=89.63  (830s)
+  step 140/310 loss 1.2091 con 1.2091 dist 0.0000 lr 6.68e-06 847s
+  step 160/310 loss 1.2460 con 1.2460 dist 0.0000 lr 5.59e-06 866s
+  step 180/310 loss 1.2933 con 1.2933 dist 0.0000 lr 4.47e-06 885s
+epoch 3: loss 1.2546  refcocog=75.70  grouped=55.06  sample=87.79  (894s)
+  step 200/310 loss 1.1600 con 1.1600 dist 0.0000 lr 3.37e-06 909s
+  step 220/310 loss 1.0518 con 1.0518 dist 0.0000 lr 2.36e-06 928s
+  step 240/310 loss 1.1066 con 1.1066 dist 0.0000 lr 1.47e-06 947s
+epoch 4: loss 1.1029  refcocog=76.25  grouped=56.13  sample=87.57  (957s)
+  step 260/310 loss 1.0399 con 1.0399 dist 0.0000 lr 7.72e-07 970s
+  step 280/310 loss 1.0338 con 1.0338 dist 0.0000 lr 2.83e-07 989s
+  step 300/310 loss 1.0302 con 1.0302 dist 0.0000 lr 3.17e-08 1008s
+epoch 5: loss 1.0304  refcocog=76.06  grouped=56.16  sample=87.57  (1021s)
+checkpoint: checkpoints/035_ft-b-gelusig-prune8/model.pt

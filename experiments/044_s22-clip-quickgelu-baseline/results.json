@@ -1,0 +1,518 @@
+{
+  "device": "Samsung Galaxy S22 (Family)",
+  "compile_options": "--target_runtime qnn_dlc --truncate_64bit_io",
+  "datasets": {
+    "image": "d9plzqzd2",
+    "text": "d95pj8jz2"
+  },
+  "rows": [
+    {
+      "model": "clip-b16-qgelu",
+      "image": {
+        "ms_median": 10.952,
+        "ms_runs": [
+          10.952,
+          10.793,
+          11.045
+        ],
+        "peak_mem_MiB": 218.86328125,
+        "layers_by_unit": {
+          "NPU": 354
+        },
+        "onnx_MiB": 328.9063663482666,
+        "onnx_sha256": "15aad0a646fc05e982b838ba1f048e5a90d01bb73b61fca3663c4f20c24ad3b1",
+        "compile_job": "jgj9l0vvp",
+        "compile_url": "https://workbench.aihub.qualcomm.com/jobs/jgj9l0vvp/",
+        "profile_jobs": [
+          "jpxq17k35",
+          "j5m7zwnd5",
+          "jgn4e96kp"
+        ],
+        "inference_job": "jprry4v0p"
+      },
+      "text": {
+        "ms_median": 2.771,
+        "ms_runs": [
+          2.757,
+          2.771,
+          2.779
+        ],
+        "peak_mem_MiB": 165.00390625,
+        "layers_by_unit": {
+          "NPU": 375
+        },
+        "onnx_MiB": 242.3294801712036,
+        "onnx_sha256": "196f41f89b816a77f0127c0dd26afa0ebdb34db9e472bb6423316bb93cc21df8",
+        "compile_job": "jgz67x3o5",
+        "compile_url": "https://workbench.aihub.qualcomm.com/jobs/jgz67x3o5/",
+        "profile_jobs": [
+          "jp21m7kr5",
+          "jpyld4185",
+          "jp0wr1z95"
+        ],
+        "inference_job": "jp8n73qkp"
+      },
+      "total_ms": 13.722999999999999,
+      "valid_under_35ms": true,
+      "device_sample": {
+        "frac_R@10": 0.8688988095238095,
+        "frac_R@10_ci95": [
+          0.7971651785714285,
+          0.9296168154761906
+        ],
+        "hit@10": 0.9642857142857143,
+        "hit@1": 0.75
+      },
+      "device_sample_per_image": [
+        1.0,
+        1.0,
+        1.0,
+        0.75,
+        0.5,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        0.6,
+        0.25,
+        0.375,
+        1.0,
+        0.75,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.75,
+        1.0,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.75,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.2,
+        1.0,
+        0.4,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "local_sample_frac_R@10": 0.8688988095238095,
+      "fidelity_cos": {
+        "image_mean": 0.9999902576390437,
+        "image_min": 0.9999821132800608,
+        "text_mean": 0.9999944741953954,
+        "text_min": 0.9999828500938099
+      },
+      "local_refcocog": [
+        0.6393500000000001,
+        "043_compare-true-baseline"
+      ]
+    },
+    {
+      "model": "clip-b16-qgelu-norm",
+      "image": {
+        "ms_median": 11.068,
+        "ms_runs": [
+          10.983,
+          11.182,
+          11.068
+        ],
+        "peak_mem_MiB": 219.2421875,
+        "layers_by_unit": {
+          "NPU": 356
+        },
+        "onnx_MiB": 328.90665435791016,
+        "onnx_sha256": "8a308c0c60d551849e83fd987cd6ddf989eef5895a0f19d4f9f6437e183cda90",
+        "compile_job": "jg9r43lwg",
+        "compile_url": "https://workbench.aihub.qualcomm.com/jobs/jg9r43lwg/",
+        "profile_jobs": [
+          "jgk1ylewp",
+          "j5qn276n5",
+          "jgldk0vj5"
+        ],
+        "inference_job": "j56x13y65"
+      },
+      "text": {
+        "ms_median": 2.771,
+        "ms_runs": [
+          2.757,
+          2.771,
+          2.779
+        ],
+        "peak_mem_MiB": 165.00390625,
+        "layers_by_unit": {
+          "NPU": 375
+        },
+        "onnx_MiB": 242.3294801712036,
+        "onnx_sha256": "196f41f89b816a77f0127c0dd26afa0ebdb34db9e472bb6423316bb93cc21df8",
+        "compile_job": "jgz67x3o5",
+        "compile_url": "https://workbench.aihub.qualcomm.com/jobs/jgz67x3o5/",
+        "profile_jobs": [
+          "jp21m7kr5",
+          "jpyld4185",
+          "jp0wr1z95"
+        ],
+        "inference_job": "jp8n73qkp"
+      },
+      "total_ms": 13.838999999999999,
+      "valid_under_35ms": true,
+      "device_sample": {
+        "frac_R@10": 0.8727678571428571,
+        "frac_R@10_ci95": [
+          0.7994010416666666,
+          0.9369047619047619
+        ],
+        "hit@10": 0.9642857142857143,
+        "hit@1": 0.8035714285714286
+      },
+      "device_sample_per_image": [
+        1.0,
+        1.0,
+        1.0,
+        0.75,
+        0.75,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        0.6,
+        0.25,
+        0.375,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.75,
+        1.0,
+        1.0,
+        1.0,
+        0.8333333333333334,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.5,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.1,
+        1.0,
+        0.3,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "local_sample_frac_R@10": 0.8727678571428571,
+      "fidelity_cos": {
+        "image_mean": 0.9999884600786021,
+        "image_min": 0.9999766818156585,
+        "text_mean": 0.9999944741953954,
+        "text_min": 0.9999828500938099
+      },
+      "local_refcocog": [
+        0.6571730158730159,
+        "043_compare-true-baseline"
+      ]
+    },
+    {
+      "model": "clip-b16",
+      "image": {
+        "ms_median": 12.465,
+        "ms_runs": [
+          12.465,
+          12.461,
+          12.502
+        ],
+        "peak_mem_MiB": 210.13671875,
+        "layers_by_unit": {
+          "NPU": 330
+        },
+        "onnx_MiB": 328.9148120880127,
+        "onnx_sha256": "dd8beba230318a860c9fd69234ae2ccf974d9701140016ac808518da93e04573",
+        "compile_job": "jp198d485",
+        "compile_url": "https://workbench.aihub.qualcomm.com/jobs/jp198d485/",
+        "profile_jobs": [
+          "jp3dm4j3g",
+          "jgoxv12qg",
+          "jpv8w1qkg"
+        ],
+        "inference_job": "jgj9l0dvp"
+      },
+      "text": {
+        "ms_median": 3.166,
+        "ms_runs": [
+          3.143,
+          3.166,
+          3.174
+        ],
+        "peak_mem_MiB": 164.30859375,
+        "layers_by_unit": {
+          "NPU": 351
+        },
+        "onnx_MiB": 242.33696460723877,
+        "onnx_sha256": "25cfa9758002c24eb67cb8279ea7dcde680ebe8857a12e661bf362e08942182d",
+        "compile_job": "jgdkvrxr5",
+        "compile_url": "https://workbench.aihub.qualcomm.com/jobs/jgdkvrxr5/",
+        "profile_jobs": [
+          "jpeqvroop",
+          "jgz67x2o5",
+          "j5wk9dw35"
+        ],
+        "inference_job": "jg9r430wg"
+      },
+      "total_ms": 15.631,
+      "valid_under_35ms": true,
+      "device_sample": {
+        "frac_R@10": 0.8735119047619049,
+        "frac_R@10_ci95": [
+          0.8062462797619048,
+          0.9343787202380953
+        ],
+        "hit@10": 0.9821428571428571,
+        "hit@1": 0.75
+      },
+      "device_sample_per_image": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.75,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        0.6,
+        0.125,
+        0.375,
+        1.0,
+        0.75,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.75,
+        1.0,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        1.0,
+        1.0,
+        1.0,
+        0.3333333333333333,
+        0.5,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.2,
+        1.0,
+        0.4,
+        1.0,
+        1.0,
+        0.8,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "local_sample_frac_R@10": 0.8735119047619049,
+      "fidelity_cos": {
+        "image_mean": 0.9999818157552863,
+        "image_min": 0.999948459040396,
+        "text_mean": 0.9999907239900319,
+        "text_min": 0.9999647756134119
+      },
+      "local_refcocog": [
+        0.6319166666666666,
+        "043_compare-true-baseline"
+      ]
+    },
+    {
+      "model": "mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt",
+      "image": {
+        "ms_median": 12.626,
+        "ms_runs": [
+          12.591,
+          12.626,
+          12.682
+        ],
+        "peak_mem_MiB": 168.08203125,
+        "layers_by_unit": {
+          "NPU": 363
+        },
+        "onnx_MiB": 329.51265239715576,
+        "onnx_sha256": "9ea93ee19a23b8464b803c5221089438fce47ded09ff58d9d59bf5c1440278a3",
+        "compile_job": "j57mdjyv5",
+        "compile_url": "https://workbench.aihub.qualcomm.com/jobs/j57mdjyv5/",
+        "profile_jobs": [
+          "jp198d285",
+          "jgdkvrnr5",
+          "j57mdj2v5"
+        ],
+        "inference_job": "jp47wxn8p"
+      },
+      "text": {
+        "ms_median": 2.793,
+        "ms_runs": [
+          2.793,
+          2.801,
+          2.791
+        ],
+        "peak_mem_MiB": 168.27734375,
+        "layers_by_unit": {
+          "NPU": 383
+        },
+        "onnx_MiB": 242.33953094482422,
+        "onnx_sha256": "cab702cdf6c175374fc002d83e9ab37da24b7715622e3996ff2d033464021bcb",
+        "compile_job": "jp47wxl8p",
+        "compile_url": "https://workbench.aihub.qualcomm.com/jobs/jp47wxl8p/",
+        "profile_jobs": [
+          "jpxq17935",
+          "j5m7zwed5",
+          "jgn4e90kp"
+        ],
+        "inference_job": "jprry460p"
+      },
+      "total_ms": 15.419,
+      "valid_under_35ms": true,
+      "device_sample": {
+        "frac_R@10": 0.9074404761904761,
+        "frac_R@10_ci95": [
+          0.8482068452380952,
+          0.9574479166666665
+        ],
+        "hit@10": 0.9821428571428571,
+        "hit@1": 0.8035714285714286
+      },
+      "device_sample_per_image": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        0.8,
+        0.25,
+        0.5,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.75,
+        1.0,
+        1.0,
+        1.0,
+        0.8333333333333334,
+        1.0,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        0.75,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.2,
+        1.0,
+        0.6,
+        1.0,
+        1.0,
+        0.8,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "local_sample_frac_R@10": 0.9074404761904761,
+      "fidelity_cos": {
+        "image_mean": 0.9999839305517827,
+        "image_min": 0.9999680615435844,
+        "text_mean": 0.9999971851719704,
+        "text_min": 0.9999937610579717
+      },
+      "local_refcocog": [
+        0.8733904761904763,
+        "043_compare-true-baseline"
+      ]
+    }
+  ]
+}

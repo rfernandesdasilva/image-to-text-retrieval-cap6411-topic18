@@ -1,0 +1,165 @@
+
+===== 2026-12-06T17:32:31+00:00  .venv/python scripts/aihub_run.py --exp s22-clip-quickgelu-baseline --title 'True official OpenAI CLIP (QuickGELU) baseline on S22' --question 'What is the S22 QNN latency and on-device accuracy of the true official OpenAI CLIP ViT-B/16 (QuickGELU) baseline vs erf CLIP and QuickGELU-trained B (same-session control)?' --models clip-b16-qgelu clip-b16-qgelu-norm clip-b16 'mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt' --profile-runs 3
+[experiment 044_s22-clip-quickgelu-baseline] True official OpenAI CLIP (QuickGELU) baseline on S22
+
+===== 2026-12-06T17:40:46+00:00  .venv/python scripts/aihub_run.py --exp s22-clip-quickgelu-baseline --title 'True official OpenAI CLIP (QuickGELU) baseline on S22' --question 'What is the S22 QNN latency and on-device accuracy of the true official OpenAI CLIP ViT-B/16 (QuickGELU) baseline vs erf CLIP and QuickGELU-trained B (same-session control)?' --models clip-b16-qgelu clip-b16-qgelu-norm clip-b16 'mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt' --profile-runs 3
+[experiment 044_s22-clip-quickgelu-baseline] True official OpenAI CLIP (QuickGELU) baseline on S22
+device=Samsung Galaxy S22 (Family)  datasets={'image': 'd9plzqzd2', 'text': 'd95pj8jz2'}
+compile clip-b16-qgelu/image: https://workbench.aihub.qualcomm.com/jobs/jgj9l0vvp/
+compile clip-b16-qgelu/text: https://workbench.aihub.qualcomm.com/jobs/jgz67x3o5/
+compile clip-b16-qgelu-norm/image: https://workbench.aihub.qualcomm.com/jobs/jg9r43lwg/
+compile clip-b16/image: https://workbench.aihub.qualcomm.com/jobs/jp198d485/
+compile clip-b16/text: https://workbench.aihub.qualcomm.com/jobs/jgdkvrxr5/
+compile mobileclip2-b_gelusig_checkpoints_025_ft-b-gelusig_model.pt/image: https://workbench.aihub.qualcomm.com/jobs/j57mdjyv5/
+compile mobileclip2-b_gelusig_checkpoints_025_ft-b-gelusig_model.pt/text: https://workbench.aihub.qualcomm.com/jobs/jp47wxl8p/
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+clip-b16-qgelu         img 10.952 + txt 2.771 = 13.723 ms VALID | device sample R@10 86.89 (local 86.89) | fidelity img/txt min 1.0000/1.0000
+clip-b16-qgelu-norm    img 11.068 + txt 2.771 = 13.839 ms VALID | device sample R@10 87.28 (local 87.28) | fidelity img/txt min 1.0000/1.0000
+clip-b16               img 12.465 + txt 3.166 = 15.631 ms VALID | device sample R@10 87.35 (local 87.35) | fidelity img/txt min 0.9999/1.0000
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt img 12.626 + txt 2.793 = 15.419 ms VALID | device sample R@10 90.74 (local 90.74) | fidelity img/txt min 1.0000/1.0000

@@ -1,0 +1,92 @@
+% CVPR-compatible two-column conference paper style (10pt Times, US letter, 6.875in x 8.875in)
+% Compatible with Overleaf, TeX Live, and MiKTeX without external font or auxiliary dependencies.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cvpr}[2026/01/01 CVPR-style layout for CAP 6411 final report]
+
+\RequirePackage{times}
+\RequirePackage{epsfig}
+\RequirePackage{graphicx}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{booktabs}
+\RequirePackage{xcolor}
+\RequirePackage{caption}
+\RequirePackage{cite}
+
+% Page geometry matching the official CVPR Author Kit
+\setlength{\textheight}{8.875in}
+\setlength{\textwidth}{6.875in}
+\setlength{\columnsep}{0.3125in}
+\setlength{\topmargin}{0in}
+\setlength{\headheight}{0in}
+\setlength{\headsep}{0in}
+\setlength{\parindent}{1pc}
+\setlength{\oddsidemargin}{-0.1875in}
+\setlength{\evensidemargin}{-0.1875in}
+
+% Title formatting
+\def\@maketitle{%
+  \newpage
+  \null
+  \vskip .25in
+  \begin{center}
+    {\Large \bf \@title \par}
+    \vskip 14pt
+    {\large
+      \lineskip .5em
+      \begin{tabular}[t]{c}
+        \@author
+      \end{tabular}\par}
+    \vskip 14pt
+  \end{center}
+  \par
+}
+
+% Abstract formatting matching CVPR
+\renewenvironment{abstract}{%
+  \centerline{\large\bf Abstract}%
+  \vspace*{8pt}%
+  \it%
+}{%
+  \vspace*{10pt}%
+}
+
+% Section heading formatting matching CVPR
+\def\cvprsection{\@startsection{section}{1}{\z@}%
+  {-10pt plus -2pt minus -2pt}{7pt}{\large\bf}}
+\def\cvprssect#1{\cvprsection*{#1}}
+\def\cvprsect#1{\cvprsection{\hskip -1em.~#1}}
+\def\section{\@ifstar\cvprssect\cvprsect}
+
+\def\cvprsubsection{\@startsection{subsection}{2}{\z@}%
+  {-8pt plus -2pt minus -2pt}{5pt}{\elvbf}}
+\def\cvprssubsect#1{\cvprsubsection*{#1}}
+\def\cvprsubsect#1{\cvprsubsection{\hskip -1em.~#1}}
+\def\subsection{\@ifstar\cvprssubsect\cvprsubsect}
+
+\def\cvprsubsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-6pt plus -2pt minus -2pt}{3pt}{\tenbf}}
+\def\cvprssubsubsect#1{\cvprsubsubsection*{#1}}
+\def\cvprsubsubsect#1{\cvprsubsubsection{\hskip -1em.~#1}}
+\def\subsubsection{\@ifstar\cvprssubsubsect\cvprsubsubsect}
+
+\font\elvbf  = ptmb scaled 1100
+\font\tenbf  = ptmb scaled 1000
+
+% Caption formatting
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+
+% Float spacing
+\renewcommand{\textfraction}{0.01}
+\renewcommand{\floatpagefraction}{0.99}
+\renewcommand{\topfraction}{0.99}
+\renewcommand{\bottomfraction}{0.99}
+\renewcommand{\dblfloatpagefraction}{0.99}
+\renewcommand{\dbltopfraction}{0.99}
+\setcounter{totalnumber}{99}
+\setcounter{topnumber}{99}
+\setcounter{bottomnumber}{99}
+
+% Footnote rule
+\renewcommand{\footnoterule}{\kern-3\p@ \hrule width 0.8in \kern 2.6\p@}
+\endinput

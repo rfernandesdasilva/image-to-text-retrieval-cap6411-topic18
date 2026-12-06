@@ -1,0 +1,31 @@
+
+===== 2026-11-30T00:13:32+00:00  .venv/python scripts/eval_local.py --exp compare-kd-pruned --title 'Distilled vs plain depth-pruned B vs full QuickGELU B (FP32)' --question 'Is the distilled pruned B (036_kd-b-gelusig-prune10) better than the plain pruned fine-tune (033_ft-b-gelusig-prune10), and how far is it from the full model (025)?' --models 'mobileclip2-b+gelusig+drop5x10#checkpoints/033_ft-b-gelusig-prune10/model.pt' 'mobileclip2-b+gelusig+drop5x10#checkpoints/036_kd-b-gelusig-prune10/model.pt' 'mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt' --data refcocog grouped sample --no-timing
+[experiment 038_compare-kd-pruned] Distilled vs plain depth-pruned B vs full QuickGELU B (FP32)
+refcocog_val/fold0: 300 images, 691 captions
+refcocog_val/fold1: 300 images, 658 captions
+refcocog_val/fold2: 300 images, 692 captions
+refcocog_val/fold3: 300 images, 698 captions
+refcocog_val/fold4: 300 images, 718 captions
+grouped_val/fold0: 300 images, 1219 captions
+grouped_val/fold1: 300 images, 1236 captions
+grouped_val/fold2: 300 images, 1210 captions
+grouped_val/fold3: 300 images, 1209 captions
+lpcvc_sample: 56 images, 211 captions
+mobileclip2-b+gelusig+drop5x10#checkpoints/033_ft-b-gelusig-prune10/model.pt refcocog   fracR@10= 83.55 [ 82.0, 85.1] n=1500 folds 81.9-85.1
+mobileclip2-b+gelusig+drop5x10#checkpoints/033_ft-b-gelusig-prune10/model.pt grouped    fracR@10= 64.43 [ 62.8, 66.0] n=1200 folds 64.4-64.5
+mobileclip2-b+gelusig+drop5x10#checkpoints/033_ft-b-gelusig-prune10/model.pt sample     fracR@10= 90.85 [ 85.0, 95.9] n=56
+mobileclip2-b+gelusig+drop5x10#checkpoints/036_kd-b-gelusig-prune10/model.pt refcocog   fracR@10= 85.28 [ 83.8, 86.7] n=1500 folds 84.0-86.1
+mobileclip2-b+gelusig+drop5x10#checkpoints/036_kd-b-gelusig-prune10/model.pt grouped    fracR@10= 65.75 [ 64.2, 67.4] n=1200 folds 64.8-67.0
+mobileclip2-b+gelusig+drop5x10#checkpoints/036_kd-b-gelusig-prune10/model.pt sample     fracR@10= 91.19 [ 85.3, 96.1] n=56
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt refcocog   fracR@10= 87.34 [ 85.9, 88.6] n=1500 folds 86.4-88.5
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt grouped    fracR@10= 68.10 [ 66.6, 69.7] n=1200 folds 67.5-69.2
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt sample     fracR@10= 90.74 [ 84.8, 95.7] n=56
+paired deltas vs mobileclip2-b+gelusig+drop5x10#checkpoints/033_ft-b-gelusig-prune10/model.pt on refcocog:
+  * mobileclip2-b+gelusig+drop5x10#checkpoints/036_kd-b-gelusig-prune10/model.pt +1.73 pts  (95% CI +0.8 .. +2.6)
+  * mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt +3.79 pts  (95% CI +2.6 .. +5.0)
+paired deltas vs mobileclip2-b+gelusig+drop5x10#checkpoints/033_ft-b-gelusig-prune10/model.pt on grouped:
+  * mobileclip2-b+gelusig+drop5x10#checkpoints/036_kd-b-gelusig-prune10/model.pt +1.32 pts  (95% CI +0.5 .. +2.2)
+  * mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt +3.67 pts  (95% CI +2.6 .. +4.8)
+paired deltas vs mobileclip2-b+gelusig+drop5x10#checkpoints/033_ft-b-gelusig-prune10/model.pt on sample:
+    mobileclip2-b+gelusig+drop5x10#checkpoints/036_kd-b-gelusig-prune10/model.pt +0.34 pts  (95% CI -0.4 .. +1.2)
+    mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt -0.10 pts  (95% CI -1.6 .. +1.5)

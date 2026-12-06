@@ -1,0 +1,349 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage{cvpr}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\title{Hardware-Guided Optimization of On-Device Image--Text Retrieval\\for LPCVC 2026 Track 1}
+
+\author{
+Rafael Fernandes da Silva \qquad Erick Castillo \qquad Carl Augustin\\
+Department of Computer Science, University of Central Florida\\
+{\tt\small CAP 6411 Computer Vision Systems (Fall 2026) --- Topic 18}
+}
+
+\begin{document}
+\maketitle
+
+% =============================================================================
+\begin{abstract}
+On-device image--text retrieval enables private, offline semantic search on mobile devices, yet CLIP-style dual encoders remain costly on smartphone neural processing units (NPUs). In the IEEE Low-Power Computer Vision Challenge (LPCVC) 2026 Track~1, submissions must keep combined image and text encoder latency below 35\,ms on a Samsung Galaxy S22 (Snapdragon~8 Gen~1, QNN runtime) while maximizing fractional Recall@10. We conduct a hardware-measured study spanning 50 numbered experiments covering model selection, contrastive fine-tuning, post-training quantization (PTQ), NPU-aware activations, depth pruning, input-resolution (token) reduction, and knowledge distillation---verifying every efficiency and accuracy claim on real Galaxy S22 hardware via Qualcomm AI Hub.
+
+Our profiling exposes three findings that contradict FLOP-based intuition. First, theoretical GFLOPs fail to rank S22 latency: MobileCLIP2-S2 (21.4\,GFLOPs) is slower than MobileCLIP2-B (39.8\,GFLOPs; 18.3 vs.\ 17.7\,ms), and replacing exact \texttt{erf} GELU (36.3\% of image NPU cycles) with QuickGELU cuts 12--14\% end-to-end latency on both MobileCLIP2-B and S0 at identical GFLOPs, with zero accuracy loss once trained in place. Second, default INT8 PTQ yields at most a 5\% best-case latency gain over the already-FP16 NPU baseline (while drifting to 22.8--26.5\,ms over 100 iterations), collapses 8-bit activations, and fails to run quantized text graphs on device; however, we diagnose MobileCLIP2-B's text collapse to min--max quantization of its $-\infty$ causal mask and show that a finite $-100$ mask rescues W8A16 completely in simulation (71.28 vs.\ 71.31 FP32). Third, pairing token reduction ($224\to192$\,px, $-26.5\%$ tokens) with online embedding distillation from our fine-tuned 224-px teacher achieves \textbf{lossless $-21\%$ latency compression} ($15.39\to12.16$\,ms), strictly dominating 10-block depth pruning + distillation (13.38\,ms, $-2.03$ RefCOCOg pts). Against the corrected official OpenAI CLIP ViT-B/16 (QuickGELU) baseline (13.72\,ms on S22), our distilled 192-px MobileCLIP2-B runs \textbf{11.4\% faster} (12.16\,ms) while improving fractional Recall@10 by \textbf{+4.88\,pts} $[+1.7, +8.7]$ on the held-out 56-image LPCVC sample (91.77 vs.\ 86.89) and \textbf{+27.07\,pts} $[+23.5, +30.8]$ on our 300-image held-out test fold (58.80 vs.\ 31.73), and our QuickGELU MobileCLIP2-S0 speed entry runs in \textbf{8.58\,ms} ($-37.5\%$ latency, 90.89 on-device sample R@10).
+\end{abstract}
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Dual-encoder vision--language models such as CLIP~\cite{radford2021clip} map images and text into a shared normalized embedding space where retrieval reduces to cosine similarity. Running retrieval directly on smartphones and wearables keeps personal photos private and removes cloud dependence, but standard CLIP encoders are expensive on mobile NPUs. The IEEE LPCVC 2026 Track~1~\cite{lpcvc2026sample} formalizes this constraint: combined image and text encoder latency must stay strictly under \textbf{35\,ms} on a Samsung Galaxy S22 (Snapdragon~8 Gen~1, Qualcomm QNN runtime), with valid entries ranked by fractional Recall@10. All preprocessing beyond raw $[0,1]$ $224\times224$ images and EOT-padded 77-token CLIP IDs must live inside the compiled model graph and counts toward latency.
+
+In efficient computer vision, proxy metrics (parameters, GFLOPs, or desktop GPU timing) routinely mislead on mobile accelerators. Starting from the official Track~1 sample solution and MobileCLIP2~\cite{faghri2025mobileclip2}, we carry out a disciplined hardware-in-the-loop optimization study where every architectural, training, quantization, and compression decision is justified by repeated Galaxy S22 measurements (latency, peak memory, ONNX size, NPU cycle profiles, and device-vs.-FP32 embedding fidelity) plus paired bootstrap confidence intervals across four benchmarks.
+
+Our main contributions are:
+\begin{enumerate}
+  \item \textbf{Baseline audit (two bugs uncovered).} Alongside exact baseline scorer verification, we find that (i) the official sample omits CLIP mean/std normalization ($-1.78$ RefCOCOg / $-2.07$ test pts), and (ii) \texttt{open\_clip}'s default \texttt{ViT-B-16} uses \texttt{erf} GELU rather than OpenAI's \texttt{QuickGELU}, inflating S22 baseline latency from 13.72 to 15.83\,ms. We evaluate all models against the true 13.72\,ms QuickGELU baseline.
+  \item \textbf{NPU-aware QuickGELU outperforms INT8 PTQ.} S22 cycle profiling shows fused \texttt{erf}/\texttt{tanh} GELU consumes 36.3\% of MobileCLIP2-B image cycles. Training with QuickGELU in place saves \textbf{12--14\% latency} on B and S0 at identical GFLOPs with no accuracy loss---beating INT8 PTQ ($\le 5\%$ best-case speedup, severe 100-iteration drift).
+  \item \textbf{Causal-mask PTQ diagnosis and fix.} We trace B's W8A16 text collapse (4.76\%) to min--max quantization of its $-\infty$ causal mask (scale $4.8\times10^{-10}$). Clamping to $-100$ (\texttt{+fmask}) is exact in FP32 ($\cos=1.000000$) and rescues W8A16 in simulation (71.28 vs.\ 71.31 FP32).
+  \item \textbf{Token reduction + embedding KD dominates depth pruning.} Resampling $224\to192$\,px ($-26.5\%$ tokens) with online embedding distillation from our fine-tuned 224-px teacher recovers 100\%+ of accuracy while cutting S22 latency by 21\% to \textbf{12.16\,ms}---faster than the true 13.72\,ms baseline and dominating 10-block pruned+KD (13.38\,ms, $-2.03$ RefCOCOg / $-2.93$ grouped pts).
+  \item \textbf{Honest negative results and domain-shift control.} We diagnose why zero-shot affinity KD ($-5.4$\,pts), WiSE-FT, and category-grouped batching ($-1.23$/$-1.79$\,pts) fail, and use a COCO Captions control to separate real LPCVC transfer ($+3.85$ to $+4.88$\,pts) from RefCOCO caption-style matching.
+\end{enumerate}
+
+% =============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Compact Vision--Language Models.}
+CLIP~\cite{radford2021clip} demonstrated strong zero-shot retrieval via web-scale contrastive pretraining, but its ViT-B/16 backbone is heavy for mobile NPUs. MobileCLIP~\cite{vasu2024mobileclip} and MobileCLIP2~\cite{faghri2025mobileclip2} introduce hybrid convolutional/attention image encoders (MCi/FastViT with structural reparameterization), compact bidirectional text towers, and multi-modal reinforced training on DFN-2B~\cite{fang2024dfn}. We start from MobileCLIP2 weights via OpenCLIP~\cite{ilharco2021openclip} and focus on Snapdragon S22 profiling, task adaptation, and post-hoc compression.
+
+\paragraph{Distillation, Compression, and Mobile Deployment.}
+TinyCLIP~\cite{wu2023tinyclip} distills CLIP via affinity mimicking (KL divergence over in-batch similarities) and weight inheritance, while CLIP-KD~\cite{yang2024clipkd} shows that direct feature/embedding alignment is a strong, simple objective for dual encoders; we contrast zero-shot affinity mimicking (from PE-Core-L/14-336~\cite{bolya2025perceptionencoder}) against task-adapted embedding distillation. On-device compression combines structured block pruning, resolution/token reduction, and PTQ, where transformer activation outliers degrade 8-bit quantization~\cite{xiao2023smoothquant}. Ye et al.~\cite{ye2026lpcvc2025} report that winning LPCVC 2025 teams had to shorten MobileCLIP's image encoder to meet Snapdragon latency limits. Unlike FLOP- or GPU-only studies, every optimization here is validated directly on Galaxy S22 hardware via Qualcomm AI Hub~\cite{qualcomm2025aihub}.
+
+% =============================================================================
+\section{Problem Setup, Baselines, and Data}
+\label{sec:setup}
+
+\subsection{Task, Metric, and Fixed Interface}
+For $N$ query images and $M$ candidate captions, let $G_i$ be the ground-truth caption IDs for image $i$ and $T_{10}(i)$ the top-10 retrieved captions by cosine similarity. LPCVC 2026 Track~1 scores \emph{fractional Recall@10}:
+\begin{equation}
+  \text{FracR@10} = \frac{1}{N} \sum_{i=1}^{N} \frac{|T_{10}(i) \cap G_i|}{|G_i|}.
+\end{equation}
+Our evaluator (\texttt{lpcvc/metrics.py}) matches the official Track~1 scoring implementation exactly. Valid entries must achieve $\text{Latency}_{\text{img}} + \text{Latency}_{\text{txt}} < 35.0\,\text{ms}$ on Samsung Galaxy S22 (Family) with \texttt{--target\_runtime qnn\_dlc --truncate\_64bit\_io}, and are ranked purely by accuracy. Every exported graph preserves the official interface: $(1,3,224,224)$ float32 images in $[0,1]$ (PIL bicubic squash-resize) and $(1,77)$ int64 CLIP tokens padded with EOT (\texttt{49407}). Pixel normalization, internal resizing, and MobileCLIP2's post-EOT zero-padding run \emph{in-graph} and count toward latency.
+
+\subsection{Baseline Audit: Two Subtle Bugs}
+Reproducing the official sample (\texttt{OpenAI CLIP ViT-B/16}~\cite{lpcvc2026sample}) exposed two issues we report transparently:
+\begin{enumerate}
+  \item \textbf{Missing pixel normalization.} The official preprocessing divides pixels by 255 without applying CLIP's mean/std normalization. Adding normalization in-graph (\texttt{-norm}) costs $+0.12$\,ms on S22 and adds $+1.78$ RefCOCOg, $+1.53$ grouped, and $+2.07$ test pts. We report both as-shipped and fixed baselines.
+  \item \textbf{OpenCLIP QuickGELU mismatch.} The official sample wraps \texttt{qai\_hub\_models}' \texttt{OpenAIClip}, which uses OpenAI's \texttt{QuickGELU} ($x\sigma(1.702x)$). Calling \texttt{open\_clip.create\_model("ViT-B-16", pretrained="openai")} defaults to \texttt{quick\_gelu=False} (\texttt{erf} GELU, 37.4\% of image cycles), inflating S22 latency from \textbf{13.72\,ms} to \textbf{15.83\,ms}. Using \texttt{ViT-B-16-quickgelu} (\texttt{clip-b16-qgelu}) matches both the true architecture and our initial official-sample run (86.89 vs.\ 86.97). We benchmark all speedups against the true 13.72\,ms baseline.
+\end{enumerate}
+
+\subsection{Zero-Leakage Datasets and Proposal Deviations}
+The official LPCVC sample has only 56 images (211 captions; $\pm 6$\,pt 95\% CI), too small for selection. We keep it strictly as a \textbf{held-out check} and build larger LPCVC-style splits from RefCOCO, RefCOCO+~\cite{yu2016refcoco}, and RefCOCOg~\cite{mao2016refcocog} (pinned revisions), dropping person refs (COCO cat.~1) and spatial words (\emph{left/right/top/bottom}, enabling horizontal flips), normalizing leading \emph{a/an} to \emph{The}, and deduplicating identical captions per fold:
+\begin{itemize}
+  \item \textbf{Reserved pool (3,900 images):} All RefCOCOg val+test COCO \texttt{train2014} IDs are locked in \texttt{splits/reserved\_coco\_train2014\_ids.txt}; training and calibration assert \textbf{zero image overlap}.
+  \item \textbf{RefCOCOg-LPCVC val (1,500 images):} 5 disjoint folds $\times$ 300 images ($\sim 690$ caps/fold; $\pm 2$\,pt CI), primary selection set.
+  \item \textbf{Grouped val (1,200 images):} 4 folds $\times$ 300 reserved images (688 shared with RefCOCOg val) where each image has $\ge 2$ described instances of \emph{one} category (4.1 caps/img, 4.7 words/cap), closely mirroring LPCVC's multi-instance structure.
+  \item \textbf{Held-out test fold (300 images, 1,490 captions):} Unused RefCOCO/RefCOCO+ val/test images (zero overlap with train/val/calib), guarded by \texttt{--final} and scored only after model choices were fixed (Exps.~042/050).
+  \item \textbf{Training (15,905 images, 65,306 unique captions):} Merged RefCOCO/+/g train splits, plus a matched 15,905-image \textbf{COCO Captions control}~\cite{chen2015cococaptions} (79,319 captions) and a 256-image PTQ calibration set.
+\end{itemize}
+
+\paragraph{Evidence-Driven Deviations from Proposal.}
+Compared to our Oct.~6 proposal: (1) we switched from COCO Captions to RefCOCO-family captions after Exp.~020 showed COCO Captions recovered only 27\% of validation gain; (2) we promoted MobileCLIP2-B over S0 as the main accuracy model because B dominates S2 well under 35\,ms; (3) we switched from TFLite (progress talk) to QNN (\texttt{qnn\_dlc}) to match official Track~1 rules; (4) we replaced zero-shot affinity KD (negative, Exp.~012) with task-adapted embedding KD (positive, Exps.~036/045); and (5) we kept INT8 PTQ as a diagnosed negative result after measuring its $\le 5\%$ ceiling and S22 compiler errors.
+
+% =============================================================================
+\section{Method}
+\label{sec:method}
+
+\subsection{Hardware-in-the-Loop Measurement}
+Models are exported to static FP32 ONNX (opset~18) with verified PyTorch-vs.-ONNX parity ($\cos > 0.9999$), then compiled, profiled, and inferred on Galaxy S22 via Qualcomm AI Hub (QNN executes FP32 ONNX in FP16 on the HTP NPU). For every model we record: median of 3 profile runs (100 iterations each, with \emph{same-session controls} for deltas $<3$\,ms to remove $\sim 0.25$\,ms cloud drift), peak inference and first-load memory, ONNX file size, per-tower parameters and GFLOPs (\texttt{FlopCounterMode}), and on-device embedding fidelity $\min_i \cos(z^{\text{S22}}_i, z^{\text{FP32}}_i)$. Every float model runs 100\% on NPU with fidelity $\ge 0.9995$.
+
+\subsection{Multi-Positive Contrastive Fine-Tuning}
+Training runs through the deployment wrappers (\texttt{ImageEncoder}/\texttt{TextEncoder}) so train and phone preprocessing match identically. Each batch draws $B=256$ images (random horizontal flip) and $K=2$ captions/image. Identical caption strings belonging to multiple in-batch images are marked positive in $P \in \{0,1\}^{B \times C}$ to avoid trivial false negatives, minimizing symmetric multi-positive InfoNCE:
+\begin{equation}
+  \mathcal{L}_{\text{con}} = \frac{1}{2}\Big(\mathcal{L}_{\text{MPCE}}(S, P) + \mathcal{L}_{\text{MPCE}}(S^\top, P^\top)\Big),
+\end{equation}
+where $S = \tau Z_I Z_T^\top$ uses the frozen pretrained logit scale $\tau$ ($51.3$ for B, $64.3$ for S0), and $\mathcal{L}_{\text{MPCE}}(S,P) = \frac{1}{B}\sum_i (\log\sum_j e^{S_{ij}} - \log\sum_{j:P_{ij}=1} e^{S_{ij}})$. All runs use a fixed recipe: 5 epochs (310 steps), AdamW ($\text{lr}=10^{-5}$, $\text{wd}=0.1$, 10\% warmup + cosine decay), bf16 autocast, gradient checkpointing, frozen BatchNorm stats, and \emph{last-epoch} reporting (no early stopping). Memory-heavy models use GradCache~\cite{gao2021gradcache} (\texttt{--chunk 128}) for exact full-batch gradients within 16\,GB VRAM.
+
+\subsection{NPU-Aware QuickGELU and PTQ Diagnosis}
+\paragraph{QuickGELU (\texttt{+gelusig}).}
+S22 cycle profiling of MobileCLIP2-B (Exp.~023; Fig.~\ref{fig:npu}a) showed exact \texttt{erf} GELU~\cite{hendrycks2016gelu} consumes 21.3M of 58.6M image NPU cycles (\textbf{36.3\%}, $\sim 1.64\text{M}$/block). Swapping to \texttt{tanh} GELU (\texttt{+gelutanh}) is a no-op (58.3M cycles, 14.43 vs.\ 14.41\,ms) because QNN lowers both to the identical fused \texttt{Gelu} kernel. Replacing every \texttt{nn.GELU} with QuickGELU ($x\sigma(1.702x)$) lowers to HTP-native sigmoid + multiply at $\sim 1.05\text{M}$ cycles/block ($-36\%$ activation cycles), cutting end-to-end latency by \textbf{12--14\%} on both B and S0 (preserving 42/42 QuickGELU layers across S0 reparameterization to $\cos=0.9999999$). Applying \texttt{+gelusig} \emph{before} fine-tuning removes the $\sim 1$\,pt zero-shot swap loss.
+
+\paragraph{Finite Causal Mask (\texttt{+fmask}) and PTQ.}
+Default AI Hub min--max PTQ (256 calibration images / 512 captions) collapsed W8A8 on all encoders (residual outliers span $\pm 500$~\cite{xiao2023smoothquant}) and collapsed B's text tower even at W8A16 (4.76\%). Inspecting the QDQ graph traced B's text collapse to OpenCLIP's $77\times77$ $-\infty$ causal mask: min--max calibration assigned both the mask and \texttt{scores + mask} a uint16 scale of $4.77\times10^{-10}$ (range $[0, 3\times10^{-5}]$), erasing causal masking and flattening softmax. Clamping $-\infty \to -100.0$ (\texttt{+fmask}; $e^{-100}$ underflows to 0 in FP16/FP32) yields scale $1.53\times10^{-3}$ (range $[-100, 0]$), is exact in FP32 ($\cos=1.000000$), and rescues W8A16 completely in ORT simulation.
+
+\subsection{Structured Compression + Embedding KD}
+To push QuickGELU MobileCLIP2-B (\texttt{025}, 15.39\,ms) below the true 13.72\,ms CLIP baseline, we compare:
+\begin{itemize}
+  \item \textbf{Depth pruning (\texttt{+drop}):} Using a 12-block single-drop importance screen (Exp.~029; Fig.~\ref{fig:comp}a), we drop the 2 cheapest blocks (5, 10 $\to$ 10 blocks) or 4 cheapest blocks (3, 5, 6, 10 $\to$ 8 blocks), initialized from \texttt{025}.
+  \item \textbf{Resolution/token reduction (\texttt{@192}):} We add an in-graph bilinear resize ($224\to192$\,px) and statically resample ViT's positional embedding ($14\times14\to12\times12$ bicubic), cutting patch tokens by 26.5\% ($196\to144$) and image GFLOPs by 26.4\% while retaining all 12 layers.
+\end{itemize}
+Both compressed students are initialized from \texttt{025} and trained for 5 epochs with contrastive + online embedding distillation~\cite{yang2024clipkd} from frozen full-resolution \texttt{025}:
+\begin{equation}
+  \mathcal{L} = \mathcal{L}_{\text{con}} + \beta \Big[ (1 - \cos(z_I^s, z_I^t)) + (1 - \cos(z_T^s, z_T^t)) \Big],
+\end{equation}
+with $\beta = 8.0$.
+
+% =============================================================================
+\section{Experiments}
+\label{sec:experiments}
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Final results across efficiency and retrieval metrics.} S22 latencies are QNN medians of 3 runs (100 iters each; device fidelity $\cos \ge 0.9995$). Accuracy is FP32 fractional Recall@10 (\%) on RefCOCOg-LPCVC val (1,500 imgs), grouped val (1,200 imgs), held-out LPCVC sample (56 imgs), and held-out test fold (300 imgs, 1,490 caps). \textbf{Bold} marks our Pareto-optimal final entries.}
+\label{tab:main}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+\multirow{2}{*}{\textbf{Model (Exp.\ ID)}} & \textbf{S22 Lat.\ (ms)} & \textbf{Peak Mem} & \textbf{ONNX Size} & \textbf{Params (M)} & \textbf{GFLOPs} & \textbf{RefCOCOg} & \textbf{Grouped} & \textbf{Sample} & \textbf{Test Fold} & \textbf{$\Delta$ Test vs.} \\
+ & img + txt = \textbf{tot} & img/txt (MiB) & img/txt (MiB) & img / txt & img / txt & val (1,500) & val (1,200) & (56) & (300) & \textbf{CLIP QG} \\
+\midrule
+CLIP ViT-B/16, true QG (043/044) & 10.95 + 2.77 = \textbf{13.72} & 219 / 165 & 329 / 242 & 86.2 / 63.4 & 33.7 / 5.8 & 63.94 & 40.23 & 86.89 & 31.73 & --- \\
+CLIP ViT-B/16 QG + norm (043/044) & 11.07 + 2.77 = 13.84 & 219 / 165 & 329 / 242 & 86.2 / 63.4 & 33.7 / 5.8 & 65.72 & 41.76 & 87.28 & 33.80 & $+2.07^*$ \\
+CLIP ViT-B/16, erf bug (004/042) & 12.71 + 3.11 = 15.83 & 204 / 134 & 329 / 242 & 86.2 / 63.4 & 33.7 / 5.8 & 63.19 & 39.72 & 87.35 & 30.75 & $-0.98$ \\
+\midrule
+MobileCLIP2-B pretrained (004/021) & 14.43 + 3.27 = 17.70 & 163 / 162 & 330 / 242 & 86.4 / 63.4 & 34.0 / 5.8 & 71.31 & 46.18 & 89.21 & --- & --- \\
+MobileCLIP2-S3 FT (017/018/021) & 23.09 + 5.26 = 28.35 & 289 / 134 & 477 / 472 & 125.1 / 123.7 & 29.6 / 13.1 & 88.01 & 67.64 & 92.86 & --- & --- \\
+MobileCLIP2-B+QG FT (025/037) & 12.60 + 2.80 = 15.39 & 169 / 163 & 330 / 242 & 86.4 / 63.4 & 34.0 / 5.8 & 87.34 & 68.10 & 90.74 & 57.72 & $+25.99^*$ \\
+\quad \emph{Same, 3-seed mean $\pm$ sd (040/042)} & \emph{15.39} & --- & --- & --- & --- & \emph{87.19$\pm$0.18} & \emph{67.75$\pm$0.38} & \emph{91.71$\pm$0.85} & \emph{57.18$\pm$0.49} & \emph{$+25.45^*$} \\
+B+QG 10-blk + KD (036/037) & 10.59 + 2.78 = 13.38 & 124 / 157 & 275 / 242 & 72.2 / 63.4 & 28.4 / 5.8 & 85.28 & 65.75 & 91.19 & 57.07 & $+25.34^*$ \\
+\textbf{B+QG@192 + KD (045/049)} & \textbf{9.37 + 2.79 = 12.16} & \textbf{173 / 162} & \textbf{329 / 242} & \textbf{86.3 / 63.4} & \textbf{25.0 / 5.8} & \textbf{87.31} & \textbf{68.68} & \textbf{91.77} & \textbf{58.80} & \textbf{$+27.07^*$} \\
+\textbf{S0+QG FT, speed entry (034/039)} & \textbf{5.85 + 2.72 = 8.58} & \textbf{166 / 161} & \textbf{43 / 242} & \textbf{11.4 / 63.4} & \textbf{4.8 / 5.8} & \textbf{81.89} & \textbf{61.89} & \textbf{90.67} & \textbf{53.68} & \textbf{$+21.95^*$} \\
+\bottomrule
+\end{tabular}}
+\vspace{-4pt}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_pareto.pdf}
+  \vspace{-14pt}
+  \caption{\textbf{(a) Accuracy--latency Pareto frontier on Galaxy S22 (QNN).} Every MobileCLIP2 model dominates CLIP ViT-B/16; our distilled 192-px QuickGELU B (\texttt{045}, 12.16\,ms) and QuickGELU S0 (\texttt{034}, 8.58\,ms) anchor the low-latency frontier, both beating the true 13.72\,ms CLIP baseline on speed and accuracy. \textbf{(b) GFLOPs fail to predict S22 latency:} S2 (21.4\,GF) is slower than B (39.8\,GF), S3 (42.7\,GF) is 60\% slower than B, and QuickGELU cuts 12\% latency at identical GFLOPs.}
+  \label{fig:pareto}
+  \vspace{-6pt}
+\end{figure*}
+
+Table~\ref{tab:main} summarizes all final models across four efficiency metrics and four retrieval sets.
+
+\subsection{Pretrained Screen: GFLOPs vs.\ S22 Latency}
+\label{sec:exp_screen}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Pretrained screen on Galaxy S22 (Exps.~004/006).} All models run 100\% on NPU ($\cos \ge 0.9998$). S4 exceeds 35\,ms.}
+\label{tab:pretrain}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Pretrained Model} & \textbf{Params} & \textbf{GFLOPs} & \textbf{S22 ms} & \textbf{RefCOCOg} & \textbf{Sample} \\
+\midrule
+CLIP ViT-B/16 QG & 149.6M & 39.5 & 13.72 & 63.94 & 86.89 \\
+MobileCLIP2-S0@192 & 74.8M & 8.5 & 7.94 & 66.58 & 89.00 \\
+MobileCLIP2-S0@224 & 74.8M & 9.3 & 8.96 & 68.69 & 88.82 \\
+MobileCLIP2-S0 (256) & 74.8M & 10.6 & 10.06 & 69.17 & 89.30 \\
+MobileCLIP2-B (224) & 149.8M & 39.8 & 17.70 & 71.31 & 89.21 \\
+MobileCLIP2-S2 (256) & 99.1M & 21.4 & 18.26 & 71.15 & 89.45 \\
+MobileCLIP2-S3 (256) & 248.7M & 42.7 & 28.36 & 72.11 & 89.36 \\
+MobileCLIP2-S4 (256) & 445.2M & 68.5 & \textbf{43.70} (NO) & 71.59 & 88.76 \\
+\bottomrule
+\end{tabular}}
+\vspace{-6pt}
+\end{table}
+
+Table~\ref{tab:pretrain} and Fig.~\ref{fig:pareto} show that every MobileCLIP2 variant dominates CLIP ViT-B/16, while GFLOPs fail to rank S22 latency: S2 uses 46\% fewer GFLOPs than B (21.4 vs.\ 39.8) yet runs \emph{slower} (18.26 vs.\ 17.70\,ms) due to memory-bound 256-px conv feature maps; S3 uses fewer image GFLOPs than B (29.6 vs.\ 34.0) yet runs 60\% slower (28.36\,ms, with its 768-wide text tower costing 5.3 vs.\ 3.2\,ms); and S4 (43.70\,ms) is invalid. After identical fine-tuning (Exps.~010/017/019/021), S3 FT shows no consistent advantage over B FT ($+0.73$ $[-0.3,+1.8]$ n.s.\ RefCOCOg; $-0.49$ grouped) at $1.6\times$ latency and $1.66\times$ size. We therefore select MobileCLIP2-B (accuracy) and S0 (speed).
+
+\subsection{Fine-Tuning, Ablations, and Caption-Style Bias}
+\label{sec:exp_ft}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Training ablations on MobileCLIP2-B (FP32, 15,905 imgs, 310 steps except 013).} Paired $\Delta$ vs.\ \texttt{010} on RefCOCOg (\texttt{*} = CI excludes 0).}
+\label{tab:ft_ablations}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Variant (Exp.\ ID)} & \textbf{RefCOCOg} & \textbf{Grouped} & \textbf{Sample} & \textbf{$\Delta$ vs.\ 010} \\
+\midrule
+Pretrained B (002/021) & 71.31 & 46.18 & 89.21 & $-15.96^*$ \\
+Contrastive RefCOCO/+/g (010) & 87.28 & 68.13 & 91.37 & --- \\
+Cross-source RefCOCO/+ (013) & 84.30 & 65.89 & 92.01 & $-2.98^*$ \\
+COCO Captions control (020) & 75.63 & 50.77 & 91.03 & $-11.65^*$ \\
+Zero-shot KD: PE-Core-L (012) & 81.86 & 60.98 & 91.88 & $-5.42^*$ \\
+WiSE-FT blend $\alpha=0.75$ (014) & 85.65 & --- & 91.21 & $-1.63^*$ \\
+QuickGELU in-place FT (025) & \textbf{87.34} & \textbf{68.10} & 90.74 & $+0.06$ \\
+Category-grouped batch (047) & 86.10 & 66.30 & 90.85 & $-1.23^*$ \\
+\bottomrule
+\end{tabular}}
+\vspace{-6pt}
+\end{table}
+
+Table~\ref{tab:ft_ablations} and Fig.~\ref{fig:domain}a dissect our training ablations:
+\begin{itemize}
+  \item \textbf{Contrastive fine-tuning (\texttt{010}):} Adds $+15.96$ $[+14.2,+17.6]$ on RefCOCOg, $+21.95$ on grouped, and a significant $+2.16$ $[+0.4,+4.2]$ over pretrained B on the LPCVC sample (91.37 vs.\ 89.21).
+  \item \textbf{Three diagnosed negative training ablations:} (i) Zero-shot affinity KD from PE-Core-L/14-336 (best zero-shot teacher in Exp.~009 at 73.86; Exp.~012, $\alpha=0.5$) hurts by $-5.42$\,pts because the task-naive teacher pulls the student back toward weaker rankings; (ii) WiSE-FT~\cite{wortsman2022wiseft} blending (Exp.~014) hurts monotonically at every $\alpha \in \{0.25, 0.5, 0.75\}$; and (iii) category-grouped hard-negative batching ($\sim 32$ same-category images/batch, Exps.~047--048) hurts by $-1.23$ RefCOCOg / $-1.79$ grouped (doubling final loss $0.79\to1.49$) because distinct images of one category frequently share valid short attribute phrases (e.g., \emph{``The brown dog''}), multiplying false negatives in InfoNCE.
+  \item \textbf{Caption-style bias control (Exps.~013/020/021):} Training on whole-scene COCO Captions (\texttt{020}) recovers only 27\% of the RefCOCOg gain ($+4.3$ vs.\ $+16.0$) and $+4.6$ vs.\ $+22.0$ on grouped, yet ties on the LPCVC sample ($+1.8$ vs.\ $+2.2$, diff $-0.34$ n.s.). A matched 56-image pool-size control (Exp.~021) confirms RefCOCO gains are $\sim 6$--$10\times$ larger on RefCOCO-family sets than on the sample. We therefore use RefCOCOg/grouped strictly to rank models trained on the \emph{same} data, and report the held-out sample delta ($+3.85$ to $+4.88$\,pts over true CLIP) as our claimable LPCVC gain.
+\end{itemize}
+
+\subsection{NPU-Aware Activations vs.\ INT8 Quantization}
+\label{sec:exp_npu}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_npu_diagnosis.pdf}
+  \vspace{-14pt}
+  \caption{\textbf{S22 HTP hardware diagnosis.} \textbf{(a)} \texttt{erf} GELU consumes 36.3\% of B image cycles; \texttt{tanh} GELU compiles to the same fused \texttt{Gelu} op, while QuickGELU cuts activation cycles by 37\% ($21.3\text{M}\to13.4\text{M}$) and total latency by 12.4\%. \textbf{(b)} Over 100 profiler iterations, FP16 stays steady (14.4--15.9\,ms), whereas INT8 W8A8 saves just 5\% at its minimum (13.71\,ms) and drifts linearly to 22.8--26.5\,ms with collapsed accuracy (5.0\%).}
+  \label{fig:npu}
+  \vspace{-6pt}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Activation swaps (Exps.~023--027, 034, 039, 041) and PTQ diagnosis (Exps.~008, 022).} S22 latencies use same-session controls.}
+\label{tab:npu_ptq}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Model / Configuration} & \textbf{S22 ms} & \textbf{RefCOCOg} & \textbf{Grouped} & \textbf{Notes} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Activation variants (FP16 on S22 HTP, 100\% NPU)}} \\
+B FT, erf GELU (010/023) & 17.67 & 87.28 & 68.13 & 36.3\% img cycles in \texttt{Gelu} \\
+B FT, tanh GELU (023/024) & 17.69 & 87.28 & 68.14 & Fused to same \texttt{Gelu} op \\
+B FT, QuickGELU 0-shot (023/024) & 15.48 & 86.52 & 66.98 & $-12.4\%$ ms, $-0.75^*$/$-1.15^*$ \\
+B FT, QuickGELU trained (025/026) & \textbf{15.37} & \textbf{87.34} & \textbf{68.10} & $-11.7\%$ vs.\ ctrl, lossless \\
+S0 FT, erf GELU (015/039) & 9.98 & 82.26 & 62.65 & Same-session control \\
+S0 FT, QuickGELU trained (034/039) & \textbf{8.58} & 81.89 & 61.89 & $-14.0\%$ ms, $-0.37$ n.s. \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Post-training quantization (pretrained B, ORT QDQ accuracy)}} \\
+B FP32 / FP16 ref (004/008) & 17.70 & 71.31 & --- & First-load mem 921\,MiB \\
+B img W8A8 + txt FP32 (008) & 16.97 & 5.03 & --- & Img $-5\%$; drifts to 26.5\,ms \\
+B img W8A16 + txt FP32 (008) & fail & 71.31 & --- & \texttt{MODEL\_GRAPH\_ERROR} \\
+B txt W8A16, $-\infty$ mask (008) & fail & 4.76 & --- & Scale $4.8\times10^{-10}$ erases mask \\
+B txt W8A16, \texttt{+fmask} $-100$ (022) & fail & \textbf{71.28} & --- & \textbf{Rescued ($-0.03$ n.s.)} \\
+B txt W8A8, \texttt{+fmask} $-100$ (022) & fail & 1.29 & --- & Residual outliers $\pm 500$ \\
+\bottomrule
+\end{tabular}}
+\vspace{-6pt}
+\end{table}
+
+Table~\ref{tab:npu_ptq} and Fig.~\ref{fig:npu} show that in-place QuickGELU training removes the zero-shot swap drop on B ($+0.06$ RefCOCOg, $-0.03$ grouped vs.\ \texttt{010}) while cutting \textbf{11.7--12.4\% S22 latency} ($17.40\to15.37$\,ms same-session). On S0 (\texttt{034}/\texttt{039}), QuickGELU saves \textbf{14.0\% latency} ($9.98\to8.58$\,ms) with no significant loss on RefCOCOg ($-0.37$) or test ($-0.67$).
+
+Conversely, default PTQ (Exps.~008/022) is unusable on S22: S0 image fails to compile (31 subgraphs), every quantized text graph fails on device with \texttt{MODEL\_GRAPH\_ERROR}, and the sole runnable graph (B image W8A8) saves only 5\% at its minimum ($14.43\to13.71$\,ms) while drifting to 22.8--26.5\,ms over 100 iterations (Fig.~\ref{fig:npu}b) and showing unstable peak inference memory across runs (96.6, 297.2, 292.5\,MiB vs.\ 159--163\,MiB FP16). INT8's only consistent memory benefit is \emph{first-load} peak memory ($921\to522$--$533$\,MiB, $-43\%$). Our \texttt{+fmask} ($-100$) fix confirms the causal-mask root cause, rescuing B text W8A16 in ORT from 4.76\% to \textbf{71.28\%} ($-0.03$ $[-0.3,+0.2]$ vs.\ FP32).
+
+\subsection{Depth Pruning vs.\ Resolution Reduction + KD}
+\label{sec:exp_comp}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_compression.pdf}
+  \vspace{-14pt}
+  \caption{\textbf{(a) Single-block importance screen (Exp.~029).} Blocks 0 and 11 are critical ($-85.7$ and $-63.4$\,pts), while blocks 5, 10, 3, and 6 are cheapest. \textbf{(b) Compression head-to-head:} \texttt{B@192+KD} (\texttt{045}, 12.16\,ms) matches full 224-px B (\texttt{025}, 15.39\,ms) and strictly dominates 10-block depth pruning + KD (\texttt{036}, 13.38\,ms).}
+  \label{fig:comp}
+  \vspace{-6pt}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Structured compression on QuickGELU B (FP32, Exps.~030--038, 045--046, 049).} Paired $\Delta$ vs.\ full 224-px \texttt{025}.}
+\label{tab:compression}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Model (Exp.\ ID)} & \textbf{S22 ms} & \textbf{Img GF} & \textbf{RefCOCOg} & \textbf{Grouped} & \textbf{Sample} \\
+\midrule
+Full 12-blk, 224 px (025) & 15.39 & 34.0 & 87.34 & 68.10 & 90.74 \\
+10-blk FT, drop 5,10 (033) & 13.34 & 28.4 & 83.55 ($-3.79^*$) & 64.43 ($-3.67^*$) & 90.85 \\
+10-blk + Emb.\ KD (036) & 13.38 & 28.4 & 85.28 ($-2.06^*$) & 65.75 ($-2.35^*$) & 91.19 \\
+8-blk FT, drop 3,5,6,10 (035) & 11.48 & 22.8 & 76.06 ($-11.3^*$) & 56.16 ($-11.9^*$) & 87.57 \\
+@192 px, 0-shot (030/031) & 12.14 & 25.0 & 86.42 ($-0.92^*$) & 66.81 ($-1.29^*$) & 91.64 \\
+\textbf{@192 px + Emb.\ KD (045)} & \textbf{12.16} & \textbf{25.0} & \textbf{87.31 ($-0.03$)} & \textbf{68.68 ($+0.58$)} & \textbf{91.77} \\
+\bottomrule
+\end{tabular}}
+\vspace{-6pt}
+\end{table}
+
+Table~\ref{tab:compression} and Fig.~\ref{fig:comp} reveal a striking contrast between depth pruning and token reduction:
+\begin{itemize}
+  \item \textbf{Depth pruning + KD recovers half the loss:} Dropping blocks 5 and 10 cuts 2.0\,ms ($15.39\to13.34$\,ms, $\sim 0.97$\,ms/block), ONNX image size ($330\to275$\,MiB), and peak memory ($169\to124$\,MiB), but plain fine-tuning (\texttt{033}) loses $-3.79$/$-3.67$\,pts. Online embedding KD from \texttt{025} (\texttt{036}, $\beta=8$) recovers $+1.73$ $[+0.8,+2.6]^*$ RefCOCOg and $+1.32$ $[+0.5,+2.2]^*$ grouped at identical latency (13.38\,ms)---confirming distillation succeeds when the teacher is task-adapted---but leaves a $-2.1$\,pt gap. Dropping 4 blocks (\texttt{035}, 11.48\,ms) loses $>11$\,pts.
+  \item \textbf{Token reduction ($224\to192$\,px) + KD is lossless at $-21\%$ latency:} Even zero-shot (\texttt{030}/\texttt{031}), 192\,px beats 10-block pruned+KD on both speed (12.14 vs.\ 13.38\,ms) and accuracy (86.42 vs.\ 85.28). Adding 5-epoch recovery + embedding KD from \texttt{025} (\texttt{045}) gains $+0.90$ $[+0.2,+1.6]^*$ RefCOCOg and $+1.87$ $[+1.1,+2.7]^*$ grouped over untrained \texttt{@192}, reaching \textbf{87.31} RefCOCOg ($-0.03$ $[-0.8,+0.8]$ vs.\ full \texttt{025}), \textbf{68.68} grouped ($+0.58$ $[-0.3,+1.5]$), and \textbf{91.77} on the LPCVC sample ($+4.88$ $[+1.7,+8.7]^*$ over true CLIP). Preserving all 12 layers retains full semantic capacity while trimming 26.5\% of spatial tokens ($196\to144$).
+\end{itemize}
+
+\subsection{Seed Variance and Held-Out Test Fold}
+\label{sec:exp_test}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_domain_and_test.pdf}
+  \vspace{-14pt}
+  \caption{\textbf{(a) Training ablations and caption-style bias:} RefCOCO training gains 10$\times$ more on RefCOCO-family validation than on the real LPCVC sample, whereas COCO Captions matches it on the sample. \textbf{(b) Held-out test fold (300 imgs, 1,490 caps, Exps.~042/050):} validation rankings hold cleanly, with \texttt{B@192+KD} (\texttt{045}, 12.16\,ms) achieving the highest score (58.80\%, $+27.07$\,pts over true CLIP QG).}
+  \label{fig:domain}
+  \vspace{-6pt}
+\end{figure*}
+
+Across three independent seeds of \texttt{025} (Exps.~025, 028, 032, 040), QuickGELU B scores $87.19\pm0.18$ RefCOCOg, $67.75\pm0.38$ grouped, and $91.71\pm0.85$ sample (90.74, 92.05, 92.34); every seed beats the baseline with CI excluding 0, and seed spread ($\text{sd}=0.85$) is $5\times$ smaller than the gain. On the untouched 300-image held-out test fold (Exps.~042/050, Fig.~\ref{fig:domain}b), validation rankings hold cleanly: \texttt{B@192+KD} (\texttt{045}, \textbf{58.80}) $\ge$ \texttt{B+QG} (\texttt{025}, 57.72; 3-seed $57.18\pm0.49$) $>$ \texttt{10-blk+KD} (\texttt{036}, 57.07) $>$ \texttt{S0+QG} (\texttt{034}, 53.68) $\gg$ \texttt{CLIP QG+norm} (33.80) $>$ \texttt{CLIP QG} (31.73). Notably, \texttt{045} gains \textbf{$+27.07$ $[+23.5,+30.8]^*$} over true CLIP QG while running 11.4\% faster.
+
+% =============================================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+Our study covers every Topic~18 technique with S22 hardware verification: compact backbone screening, NPU-aware QuickGELU ($-12$--$14\%$), PTQ diagnosis and \texttt{+fmask}, depth pruning, token reduction ($-21\%$), and both affinity and embedding KD. Combining QuickGELU with distilled 192-px token reduction cuts MobileCLIP2-B latency from 17.70 to 12.16\,ms ($-31.3\%$) with no accuracy degradation.
+
+\paragraph{Limitations.}
+(1) Only 56 images carry genuine LPCVC captions ($\pm 6$\,pt CI); larger splits derive from RefCOCO and inflate RefCOCO-trained gains, so the sample delta ($+3.85$ to $+4.88$\,pts) is our claimable LPCVC improvement. (2) The private LPCVC test set is unavailable, so no metric is a leaderboard score. (3) Multi-seed variance (3 seeds) was measured only for \texttt{025}. (4) Quantized text encoders still hit S22 \texttt{MODEL\_GRAPH\_ERROR}, leaving INT8 latency measured only on B's image tower. (5) Block pruning used a greedy single-block heuristic rather than combinatorial search, and text pruning was skipped (2.8\,ms). (6) Several remaining sample errors involve scene-text/OCR captions (e.g., \emph{``The logo says up north''}, \emph{``Green Merrivac sgin''}) rarely represented in COCO/RefCOCO.
+
+% =============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Through 50 hardware-verified experiments on the Samsung Galaxy S22, we showed that FLOP-based proxies misrank mobile VLMs and overlook compiler bottlenecks: replacing \texttt{erf} GELU with QuickGELU saves 12--14\% latency at identical GFLOPs and outperforms default INT8 PTQ (5\% latency ceiling, severe 100-iteration drift, and S22 text graph errors, though our \texttt{+fmask} fix rescues W8A16 in simulation). Pairing QuickGELU fine-tuning with 192-px token reduction and online embedding distillation from the fine-tuned 224-px teacher achieves lossless $-21\%$ compression ($15.39\to12.16$\,ms), strictly dominating depth pruning. Our final Pareto-optimal entries---distilled 192-px QuickGELU MobileCLIP2-B (\textbf{12.16\,ms}, 91.77 sample / 58.80 test) and QuickGELU MobileCLIP2-S0 (\textbf{8.58\,ms}, 90.89 on-device sample / 53.68 test)---both run faster than the corrected 13.72\,ms CLIP ViT-B/16 baseline while substantially outperforming it on every retrieval benchmark.
+
+% =============================================================================
+\section*{Contribution Statement}
+% NOTE TO TEAM: Review and refine exact per-member wording before final submission.
+All three team members contributed substantially:
+\textbf{Rafael Fernandes da Silva} led the repository architecture, training/distillation/pruning pipelines, Qualcomm AI Hub QNN profiling automation, NPU cycle and PTQ causal-mask diagnosis, and final report synthesis.
+\textbf{Erick Castillo} contributed to baseline reproduction, early Qualcomm AI Hub on-device profiling (initial TFLite/QNN verification), dataset and evaluation analysis, presentation slides, and report review.
+\textbf{Carl Augustin} contributed to literature review (MobileCLIP2, TinyCLIP, LPCVC 2025 evaluation), experimental validation, qualitative error analysis, presentation delivery, and report editing.
+
+% =============================================================================
+\section*{GenAI Disclosure}
+Per CAP~6411 policy, we disclose the use of generative AI assistants: Anthropic Claude assisted with building experiment scripts, dataset builders, and early analysis (Exps.~001--042), and Google Antigravity (Gemini) assisted with the final audit (catching the \texttt{ViT-B-16} QuickGELU baseline bug, Exp.~008 memory error, and Exp.~039 reconciliation), implementing resolution recovery distillation and category-grouped batching (Exps.~043--050), generating vector figures, and drafting the CVPR LaTeX manuscript. Every training run, local evaluation, and Galaxy S22 AI Hub profile was executed on real hardware, and all team members verified and can explain every line of code and result.
+
+% =============================================================================
+{\small
+\bibliographystyle{ieeetr}
+\bibliography{references}
+}
+
+\end{document}

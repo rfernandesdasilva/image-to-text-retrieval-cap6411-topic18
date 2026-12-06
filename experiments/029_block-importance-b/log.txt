@@ -1,0 +1,43 @@
+
+===== 2026-11-29T16:57:25+00:00  .venv/python scripts/eval_local.py --exp block-importance-b --title 'Block importance of QuickGELU-trained B: drop one image block, no retraining' --question 'Which of B'"'"'s 12 image-tower blocks cost the least accuracy when removed (to choose which to prune)?' --models 'mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop0#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop1#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop2#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop3#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop4#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop5#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop6#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop7#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop8#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop9#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop10#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop11#checkpoints/025_ft-b-gelusig/model.pt' --data refcocog --no-timing
+[experiment 029_block-importance-b] Block importance of QuickGELU-trained B: drop one image block, no retraining
+refcocog_val/fold0: 300 images, 691 captions
+refcocog_val/fold1: 300 images, 658 captions
+refcocog_val/fold2: 300 images, 692 captions
+refcocog_val/fold3: 300 images, 698 captions
+refcocog_val/fold4: 300 images, 718 captions
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt refcocog   fracR@10= 87.34 [ 85.9, 88.6] n=1500 folds 86.4-88.5
+
+===== 2026-11-29T22:30:38+00:00  .venv/python scripts/eval_local.py --exp block-importance-b --title 'Block importance of QuickGELU-trained B: drop one image block, no retraining' --question 'Which of B'"'"'s 12 image-tower blocks cost the least accuracy when removed (to choose which to prune)?' --models 'mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop0#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop1#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop2#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop3#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop4#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop5#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop6#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop7#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop8#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop9#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop10#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig+drop11#checkpoints/025_ft-b-gelusig/model.pt' --data refcocog --no-timing
+[experiment 029_block-importance-b] Block importance of QuickGELU-trained B: drop one image block, no retraining
+refcocog_val/fold0: 300 images, 691 captions
+refcocog_val/fold1: 300 images, 658 captions
+refcocog_val/fold2: 300 images, 692 captions
+refcocog_val/fold3: 300 images, 698 captions
+refcocog_val/fold4: 300 images, 718 captions
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt refcocog   fracR@10= 87.34 [ 85.9, 88.6] n=1500 folds 86.4-88.5
+mobileclip2-b+gelusig+drop0#checkpoints/025_ft-b-gelusig/model.pt refcocog   fracR@10=  1.65 [  1.1,  2.2] n=1500 folds 1.2-2.0
+mobileclip2-b+gelusig+drop1#checkpoints/025_ft-b-gelusig/model.pt refcocog   fracR@10= 64.71 [ 62.8, 66.8] n=1500 folds 61.1-66.9
+mobileclip2-b+gelusig+drop2#checkpoints/025_ft-b-gelusig/model.pt refcocog   fracR@10= 50.98 [ 48.9, 53.2] n=1500 folds 48.0-53.9
+mobileclip2-b+gelusig+drop3#checkpoints/025_ft-b-gelusig/model.pt refcocog   fracR@10= 77.84 [ 76.1, 79.5] n=1500 folds 76.4-80.1
+mobileclip2-b+gelusig+drop4#checkpoints/025_ft-b-gelusig/model.pt refcocog   fracR@10= 76.80 [ 75.0, 78.5] n=1500 folds 75.5-78.0
+mobileclip2-b+gelusig+drop5#checkpoints/025_ft-b-gelusig/model.pt refcocog   fracR@10= 79.85 [ 78.1, 81.6] n=1500 folds 77.9-81.1
+mobileclip2-b+gelusig+drop6#checkpoints/025_ft-b-gelusig/model.pt refcocog   fracR@10= 77.25 [ 75.5, 79.0] n=1500 folds 76.4-78.0
+mobileclip2-b+gelusig+drop7#checkpoints/025_ft-b-gelusig/model.pt refcocog   fracR@10= 51.74 [ 49.5, 53.9] n=1500 folds 48.1-54.0
+mobileclip2-b+gelusig+drop8#checkpoints/025_ft-b-gelusig/model.pt refcocog   fracR@10= 50.10 [ 48.0, 52.2] n=1500 folds 45.6-54.0
+mobileclip2-b+gelusig+drop9#checkpoints/025_ft-b-gelusig/model.pt refcocog   fracR@10= 58.07 [ 56.0, 60.2] n=1500 folds 52.7-61.0
+mobileclip2-b+gelusig+drop10#checkpoints/025_ft-b-gelusig/model.pt refcocog   fracR@10= 78.70 [ 77.1, 80.3] n=1500 folds 76.2-80.2
+mobileclip2-b+gelusig+drop11#checkpoints/025_ft-b-gelusig/model.pt refcocog   fracR@10= 23.95 [ 22.3, 25.8] n=1500 folds 20.8-28.4
+paired deltas vs mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt on refcocog:
+  * mobileclip2-b+gelusig+drop0#checkpoints/025_ft-b-gelusig/model.pt -85.69 pts  (95% CI -87.1 .. -84.2)
+  * mobileclip2-b+gelusig+drop1#checkpoints/025_ft-b-gelusig/model.pt -22.63 pts  (95% CI -24.6 .. -20.5)
+  * mobileclip2-b+gelusig+drop2#checkpoints/025_ft-b-gelusig/model.pt -36.35 pts  (95% CI -38.5 .. -34.1)
+  * mobileclip2-b+gelusig+drop3#checkpoints/025_ft-b-gelusig/model.pt -9.50 pts  (95% CI -11.0 .. -8.0)
+  * mobileclip2-b+gelusig+drop4#checkpoints/025_ft-b-gelusig/model.pt -10.54 pts  (95% CI -12.1 .. -9.0)
+  * mobileclip2-b+gelusig+drop5#checkpoints/025_ft-b-gelusig/model.pt -7.49 pts  (95% CI -8.9 .. -6.1)
+  * mobileclip2-b+gelusig+drop6#checkpoints/025_ft-b-gelusig/model.pt -10.09 pts  (95% CI -11.6 .. -8.6)
+  * mobileclip2-b+gelusig+drop7#checkpoints/025_ft-b-gelusig/model.pt -35.60 pts  (95% CI -37.7 .. -33.4)
+  * mobileclip2-b+gelusig+drop8#checkpoints/025_ft-b-gelusig/model.pt -37.24 pts  (95% CI -39.4 .. -35.1)
+  * mobileclip2-b+gelusig+drop9#checkpoints/025_ft-b-gelusig/model.pt -29.27 pts  (95% CI -31.3 .. -27.2)
+  * mobileclip2-b+gelusig+drop10#checkpoints/025_ft-b-gelusig/model.pt -8.64 pts  (95% CI -10.0 .. -7.3)
+  * mobileclip2-b+gelusig+drop11#checkpoints/025_ft-b-gelusig/model.pt -63.39 pts  (95% CI -65.4 .. -61.3)

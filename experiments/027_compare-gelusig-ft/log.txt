@@ -1,0 +1,37 @@
+
+===== 2026-11-29T16:53:36+00:00  .venv/python scripts/eval_local.py --exp compare-gelusig-ft --title 'QuickGELU-trained B vs erf B vs baseline (FP32, paired)' --question 'Is B fine-tuned with QuickGELU in place (025) as accurate as erf B (010), and does it beat the official baseline on the sample?' --models 'mobileclip2-b#checkpoints/010_ft-b-contrastive/model.pt' 'mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt' 'mobileclip2-b+gelusig#checkpoints/010_ft-b-contrastive/model.pt' clip-b16 --data refcocog grouped sample --no-timing
+[experiment 027_compare-gelusig-ft] QuickGELU-trained B vs erf B vs baseline (FP32, paired)
+refcocog_val/fold0: 300 images, 691 captions
+refcocog_val/fold1: 300 images, 658 captions
+refcocog_val/fold2: 300 images, 692 captions
+refcocog_val/fold3: 300 images, 698 captions
+refcocog_val/fold4: 300 images, 718 captions
+grouped_val/fold0: 300 images, 1219 captions
+grouped_val/fold1: 300 images, 1236 captions
+grouped_val/fold2: 300 images, 1210 captions
+grouped_val/fold3: 300 images, 1209 captions
+lpcvc_sample: 56 images, 211 captions
+mobileclip2-b#checkpoints/010_ft-b-contrastive/model.pt refcocog   fracR@10= 87.28 [ 85.9, 88.6] n=1500 folds 86.5-88.3
+mobileclip2-b#checkpoints/010_ft-b-contrastive/model.pt grouped    fracR@10= 68.13 [ 66.6, 69.8] n=1200 folds 66.9-69.0
+mobileclip2-b#checkpoints/010_ft-b-contrastive/model.pt sample     fracR@10= 91.37 [ 85.5, 96.3] n=56
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt refcocog   fracR@10= 87.34 [ 85.9, 88.6] n=1500 folds 86.4-88.5
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt grouped    fracR@10= 68.10 [ 66.6, 69.7] n=1200 folds 67.5-69.2
+mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt sample     fracR@10= 90.74 [ 84.8, 95.7] n=56
+mobileclip2-b+gelusig#checkpoints/010_ft-b-contrastive/model.pt refcocog   fracR@10= 86.52 [ 85.1, 87.9] n=1500 folds 84.9-88.1
+mobileclip2-b+gelusig#checkpoints/010_ft-b-contrastive/model.pt grouped    fracR@10= 66.98 [ 65.4, 68.6] n=1200 folds 66.2-67.8
+mobileclip2-b+gelusig#checkpoints/010_ft-b-contrastive/model.pt sample     fracR@10= 91.64 [ 85.7, 96.5] n=56
+clip-b16               refcocog   fracR@10= 63.19 [ 61.2, 65.2] n=1500 folds 61.0-67.8
+clip-b16               grouped    fracR@10= 39.72 [ 37.9, 41.5] n=1200 folds 38.4-41.2
+clip-b16               sample     fracR@10= 87.35 [ 80.6, 93.4] n=56
+paired deltas vs mobileclip2-b#checkpoints/010_ft-b-contrastive/model.pt on refcocog:
+    mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt +0.06 pts  (95% CI -0.5 .. +0.7)
+  * mobileclip2-b+gelusig#checkpoints/010_ft-b-contrastive/model.pt -0.75 pts  (95% CI -1.4 .. -0.1)
+  * clip-b16               -24.09 pts  (95% CI -26.0 .. -22.1)
+paired deltas vs mobileclip2-b#checkpoints/010_ft-b-contrastive/model.pt on grouped:
+    mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt -0.03 pts  (95% CI -0.6 .. +0.6)
+  * mobileclip2-b+gelusig#checkpoints/010_ft-b-contrastive/model.pt -1.15 pts  (95% CI -1.9 .. -0.4)
+  * clip-b16               -28.42 pts  (95% CI -30.2 .. -26.6)
+paired deltas vs mobileclip2-b#checkpoints/010_ft-b-contrastive/model.pt on sample:
+    mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt -0.62 pts  (95% CI -2.0 .. +0.4)
+    mobileclip2-b+gelusig#checkpoints/010_ft-b-contrastive/model.pt +0.27 pts  (95% CI -0.9 .. +1.5)
+  * clip-b16               -4.02 pts  (95% CI -6.9 .. -1.6)

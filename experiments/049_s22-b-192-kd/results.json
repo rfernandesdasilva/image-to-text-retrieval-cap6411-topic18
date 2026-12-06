@@ -1,0 +1,137 @@
+{
+  "device": "Samsung Galaxy S22 (Family)",
+  "compile_options": "--target_runtime qnn_dlc --truncate_64bit_io",
+  "datasets": {
+    "image": "d9plzqzd2",
+    "text": "d95pj8jz2"
+  },
+  "rows": [
+    {
+      "model": "mobileclip2-b+gelusig@192#checkpoints/045_kd-b-gelusig-192/model.pt",
+      "image": {
+        "ms_median": 9.368,
+        "ms_runs": [
+          9.368,
+          9.329,
+          9.44
+        ],
+        "peak_mem_MiB": 172.96875,
+        "layers_by_unit": {
+          "NPU": 364
+        },
+        "onnx_MiB": 329.3610315322876,
+        "onnx_sha256": "9a4c96f40e9d93903cdd706e0cb128ebc7728907dab05efffa5408e4d4edca15",
+        "compile_job": "jp21m7365",
+        "compile_url": "https://workbench.aihub.qualcomm.com/jobs/jp21m7365/",
+        "profile_jobs": [
+          "jgj9l011p",
+          "jpeqvr28p",
+          "jgz67xw45"
+        ],
+        "inference_job": "j5wk9dx45"
+      },
+      "text": {
+        "ms_median": 2.789,
+        "ms_runs": [
+          2.794,
+          2.775,
+          2.789
+        ],
+        "peak_mem_MiB": 161.94921875,
+        "layers_by_unit": {
+          "NPU": 383
+        },
+        "onnx_MiB": 242.33953094482422,
+        "onnx_sha256": "472f073d2e17d851b991a630d054d1fa3de046a588be1920dadf0480ea64af95",
+        "compile_job": "jpv8w14zg",
+        "compile_url": "https://workbench.aihub.qualcomm.com/jobs/jpv8w14zg/",
+        "profile_jobs": [
+          "jg9r438mg",
+          "jp198d3n5",
+          "jgdkvr065"
+        ],
+        "inference_job": "j57mdj6n5"
+      },
+      "total_ms": 12.157,
+      "valid_under_35ms": true,
+      "device_sample": {
+        "frac_R@10": 0.9177083333333333,
+        "frac_R@10_ci95": [
+          0.8584747023809522,
+          0.9678571428571429
+        ],
+        "hit@10": 0.9821428571428571,
+        "hit@1": 0.875
+      },
+      "device_sample_per_image": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.8333333333333334,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        0.8,
+        0.125,
+        0.5,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.2,
+        1.0,
+        0.6,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "local_sample_frac_R@10": 0.9177083333333333,
+      "fidelity_cos": {
+        "image_mean": 0.9999864319180933,
+        "image_min": 0.9999724141200188,
+        "text_mean": 0.9999970375089522,
+        "text_min": 0.9999938236554679
+      },
+      "local_refcocog": [
+        0.8731269841269841,
+        "046_compare-192-kd"
+      ]
+    }
+  ]
+}

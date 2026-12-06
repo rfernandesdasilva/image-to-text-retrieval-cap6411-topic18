@@ -1,0 +1,385 @@
+{
+  "meta": {
+    "sets": {
+      "refcocog_val/fold0": {
+        "n_images": 300,
+        "n_captions": 691,
+        "notes": []
+      },
+      "refcocog_val/fold1": {
+        "n_images": 300,
+        "n_captions": 658,
+        "notes": []
+      },
+      "refcocog_val/fold2": {
+        "n_images": 300,
+        "n_captions": 692,
+        "notes": []
+      },
+      "refcocog_val/fold3": {
+        "n_images": 300,
+        "n_captions": 698,
+        "notes": []
+      },
+      "refcocog_val/fold4": {
+        "n_images": 300,
+        "n_captions": 718,
+        "notes": []
+      },
+      "grouped_val/fold0": {
+        "n_images": 300,
+        "n_captions": 1219,
+        "notes": []
+      },
+      "grouped_val/fold1": {
+        "n_images": 300,
+        "n_captions": 1236,
+        "notes": []
+      },
+      "grouped_val/fold2": {
+        "n_images": 300,
+        "n_captions": 1210,
+        "notes": []
+      },
+      "grouped_val/fold3": {
+        "n_images": 300,
+        "n_captions": 1209,
+        "notes": []
+      },
+      "lpcvc_sample": {
+        "n_images": 56,
+        "n_captions": 211,
+        "notes": [
+          "img_list.csv row order != sorted filename order; the official scorer would misalign.",
+          "GT references caption IDs absent from txt_list.csv: [154] (still counted in the denominator, as officially)."
+        ]
+      }
+    }
+  },
+  "rows": [
+    {
+      "model": "mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt",
+      "set": "refcocog_val/fold0",
+      "frac_R@10": 0.8422182539682539,
+      "frac_R@10_ci95": [
+        0.807037003968254,
+        0.875628373015873
+      ],
+      "hit@10": 0.93,
+      "hit@1": 0.6266666666666667
+    },
+    {
+      "model": "mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt",
+      "set": "refcocog_val/fold1",
+      "frac_R@10": 0.8357777777777778,
+      "frac_R@10_ci95": [
+        0.7989388888888889,
+        0.8679486111111111
+      ],
+      "hit@10": 0.93,
+      "hit@1": 0.6166666666666667
+    },
+    {
+      "model": "mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt",
+      "set": "refcocog_val/fold2",
+      "frac_R@10": 0.8207420634920635,
+      "frac_R@10_ci95": [
+        0.7845470238095238,
+        0.8565246031746031
+      ],
+      "hit@10": 0.9066666666666666,
+      "hit@1": 0.57
+    },
+    {
+      "model": "mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt",
+      "set": "refcocog_val/fold3",
+      "frac_R@10": 0.8004444444444444,
+      "frac_R@10_ci95": [
+        0.7632777777777778,
+        0.8392805555555556
+      ],
+      "hit@10": 0.9,
+      "hit@1": 0.57
+    },
+    {
+      "model": "mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt",
+      "set": "refcocog_val/fold4",
+      "frac_R@10": 0.8136904761904761,
+      "frac_R@10_ci95": [
+        0.7773434523809523,
+        0.8484680555555555
+      ],
+      "hit@10": 0.9166666666666666,
+      "hit@1": 0.6
+    },
+    {
+      "model": "mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt",
+      "set": "grouped_val/fold0",
+      "frac_R@10": 0.6156904761904762,
+      "frac_R@10_ci95": [
+        0.5826013888888888,
+        0.6502590277777778
+      ],
+      "hit@10": 0.9466666666666667,
+      "hit@1": 0.5866666666666667
+    },
+    {
+      "model": "mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt",
+      "set": "grouped_val/fold1",
+      "frac_R@10": 0.6140674603174603,
+      "frac_R@10_ci95": [
+        0.5789799603174605,
+        0.6480810515873016
+      ],
+      "hit@10": 0.9233333333333333,
+      "hit@1": 0.5766666666666667
+    },
+    {
+      "model": "mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt",
+      "set": "grouped_val/fold2",
+      "frac_R@10": 0.6440912698412699,
+      "frac_R@10_ci95": [
+        0.6103141865079366,
+        0.6763281746031745
+      ],
+      "hit@10": 0.94,
+      "hit@1": 0.6266666666666667
+    },
+    {
+      "model": "mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt",
+      "set": "grouped_val/fold3",
+      "frac_R@10": 0.6319642857142858,
+      "frac_R@10_ci95": [
+        0.5984546626984126,
+        0.6654465277777777
+      ],
+      "hit@10": 0.9366666666666666,
+      "hit@1": 0.5666666666666667
+    },
+    {
+      "model": "mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt",
+      "set": "lpcvc_sample",
+      "frac_R@10": 0.9071428571428571,
+      "frac_R@10_ci95": [
+        0.8514806547619047,
+        0.9559672619047618
+      ],
+      "hit@10": 0.9821428571428571,
+      "hit@1": 0.8214285714285714
+    },
+    {
+      "model": "mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt",
+      "set": "refcocog",
+      "frac_R@10": 0.8225746031746033,
+      "frac_R@10_ci95": [
+        0.8065181944444445,
+        0.8382475793650792
+      ],
+      "fold_means": [
+        0.8422182539682539,
+        0.8357777777777778,
+        0.8207420634920635,
+        0.8004444444444444,
+        0.8136904761904761
+      ],
+      "n_images": 1500,
+      "img_params_M": 74.785601,
+      "txt_params_M": 74.785601
+    },
+    {
+      "model": "mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt",
+      "set": "grouped",
+      "frac_R@10": 0.6264533730158731,
+      "frac_R@10_ci95": [
+        0.609468427579365,
+        0.6432494543650793
+      ],
+      "fold_means": [
+        0.6156904761904762,
+        0.6140674603174603,
+        0.6440912698412699,
+        0.6319642857142858
+      ],
+      "n_images": 1200,
+      "img_params_M": 74.785601,
+      "txt_params_M": 74.785601
+    },
+    {
+      "model": "mobileclip2-s0#checkpoints/015_ft-s0-contrastive/model.pt",
+      "set": "sample",
+      "frac_R@10": 0.9071428571428571,
+      "frac_R@10_ci95": [
+        0.8514806547619047,
+        0.9559672619047618
+      ],
+      "fold_means": [
+        0.9071428571428571
+      ],
+      "n_images": 56,
+      "img_params_M": 74.785601,
+      "txt_params_M": 74.785601
+    },
+    {
+      "model": "mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt",
+      "set": "refcocog_val/fold0",
+      "frac_R@10": 0.8469365079365079,
+      "frac_R@10_ci95": [
+        0.8126182539682539,
+        0.8817869047619048
+      ],
+      "hit@10": 0.9333333333333333,
+      "hit@1": 0.6
+    },
+    {
+      "model": "mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt",
+      "set": "refcocog_val/fold1",
+      "frac_R@10": 0.8316111111111112,
+      "frac_R@10_ci95": [
+        0.7950513888888888,
+        0.8653902777777778
+      ],
+      "hit@10": 0.9233333333333333,
+      "hit@1": 0.6166666666666667
+    },
+    {
+      "model": "mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt",
+      "set": "refcocog_val/fold2",
+      "frac_R@10": 0.8212103174603175,
+      "frac_R@10_ci95": [
+        0.7860887896825396,
+        0.8560127976190477
+      ],
+      "hit@10": 0.9133333333333333,
+      "hit@1": 0.57
+    },
+    {
+      "model": "mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt",
+      "set": "refcocog_val/fold3",
+      "frac_R@10": 0.7943095238095238,
+      "frac_R@10_ci95": [
+        0.7574839285714287,
+        0.8321442460317461
+      ],
+      "hit@10": 0.8966666666666666,
+      "hit@1": 0.5533333333333333
+    },
+    {
+      "model": "mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt",
+      "set": "refcocog_val/fold4",
+      "frac_R@10": 0.8005277777777777,
+      "frac_R@10_ci95": [
+        0.7625081349206349,
+        0.8362082341269841
+      ],
+      "hit@10": 0.9133333333333333,
+      "hit@1": 0.6
+    },
+    {
+      "model": "mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt",
+      "set": "grouped_val/fold0",
+      "frac_R@10": 0.6153531746031746,
+      "frac_R@10_ci95": [
+        0.582624007936508,
+        0.6490621031746031
+      ],
+      "hit@10": 0.9466666666666667,
+      "hit@1": 0.5766666666666667
+    },
+    {
+      "model": "mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt",
+      "set": "grouped_val/fold1",
+      "frac_R@10": 0.6063769841269842,
+      "frac_R@10_ci95": [
+        0.5715386904761904,
+        0.6398577380952382
+      ],
+      "hit@10": 0.92,
+      "hit@1": 0.56
+    },
+    {
+      "model": "mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt",
+      "set": "grouped_val/fold2",
+      "frac_R@10": 0.6310634920634921,
+      "frac_R@10_ci95": [
+        0.5965494047619048,
+        0.6643795634920634
+      ],
+      "hit@10": 0.9366666666666666,
+      "hit@1": 0.6333333333333333
+    },
+    {
+      "model": "mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt",
+      "set": "grouped_val/fold3",
+      "frac_R@10": 0.6228253968253968,
+      "frac_R@10_ci95": [
+        0.5875858134920635,
+        0.6568662698412698
+      ],
+      "hit@10": 0.9233333333333333,
+      "hit@1": 0.5333333333333333
+    },
+    {
+      "model": "mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt",
+      "set": "lpcvc_sample",
+      "frac_R@10": 0.9066964285714285,
+      "frac_R@10_ci95": [
+        0.8517857142857144,
+        0.9552120535714285
+      ],
+      "hit@10": 0.9821428571428571,
+      "hit@1": 0.8035714285714286
+    },
+    {
+      "model": "mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt",
+      "set": "refcocog",
+      "frac_R@10": 0.8189190476190475,
+      "frac_R@10_ci95": [
+        0.8034582341269841,
+        0.8348959325396825
+      ],
+      "fold_means": [
+        0.8469365079365079,
+        0.8316111111111112,
+        0.8212103174603175,
+        0.7943095238095238,
+        0.8005277777777777
+      ],
+      "n_images": 1500,
+      "img_params_M": 74.785601,
+      "txt_params_M": 74.785601
+    },
+    {
+      "model": "mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt",
+      "set": "grouped",
+      "frac_R@10": 0.618904761904762,
+      "frac_R@10_ci95": [
+        0.6029951884920636,
+        0.6357994295634921
+      ],
+      "fold_means": [
+        0.6153531746031746,
+        0.6063769841269842,
+        0.6310634920634921,
+        0.6228253968253968
+      ],
+      "n_images": 1200,
+      "img_params_M": 74.785601,
+      "txt_params_M": 74.785601
+    },
+    {
+      "model": "mobileclip2-s0+gelusig#checkpoints/034_ft-s0-gelusig/model.pt",
+      "set": "sample",
+      "frac_R@10": 0.9066964285714285,
+      "frac_R@10_ci95": [
+        0.8517857142857144,
+        0.9552120535714285
+      ],
+      "fold_means": [
+        0.9066964285714285
+      ],
+      "n_images": 56,
+      "img_params_M": 74.785601,
+      "txt_params_M": 74.785601
+    }
+  ]
+}
