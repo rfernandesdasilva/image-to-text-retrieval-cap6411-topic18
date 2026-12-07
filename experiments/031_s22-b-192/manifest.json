@@ -13,7 +13,7 @@
     ],
     "device": "Samsung Galaxy S22 (Family)",
     "profile_runs": 3,
-    "data": "C:\\Users\\rfs12\\Documents\\lpcvc2026\\data\\lpcvc_sample",
+    "data": "<repo>\\data\\lpcvc_sample",
     "exp": "s22-b-192",
     "title": "QuickGELU-trained B at 192 px on the S22",
     "question": "How much S22 latency does 192 px internal resolution save for QuickGELU-trained B (025), and does its accuracy hold on the phone?"

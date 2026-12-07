@@ -8,17 +8,17 @@ epoch 0 (pretrained): refcocog=71.34  grouped=46.95  sample=89.81
   step 60/310 loss 1.4857 con 1.4857 dist 0.0000 lr 9.74e-06 98s
 epoch 1: loss 1.7254  refcocog=84.89  grouped=63.14  sample=91.65  (105s)
 Traceback (most recent call last):
-  File "C:\Users\rfs12\Documents\lpcvc2026\scripts\train.py", line 202, in main
+  File "<repo>\scripts\train.py", line 202, in main
     ap.add_argument("--eval-data", nargs="+", default=["refcocog", "sample"])
         ^^^^^^^^^^^^^^
-  File "C:\Users\rfs12\Documents\lpcvc2026\scripts\train.py", line 292, in run
+  File "<repo>\scripts\train.py", line 292, in run
     l_dist = torch.zeros((), device=dev)
     ^^^^^^^^^^^^^^^
-  File "C:\Users\rfs12\Documents\lpcvc2026\.venv\Lib\site-packages\torch\_tensor.py", line 623, in backward
+  File "<repo>\.venv\Lib\site-packages\torch\_tensor.py", line 623, in backward
     torch.autograd.backward(
-  File "C:\Users\rfs12\Documents\lpcvc2026\.venv\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+  File "<repo>\.venv\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
     _engine_run_backward(
-  File "C:\Users\rfs12\Documents\lpcvc2026\.venv\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
+  File "<repo>\.venv\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
     return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 torch.AcceleratorError: CUDA error: an illegal memory access was encountered

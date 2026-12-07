@@ -19,7 +19,7 @@
     ],
     "device": "Samsung Galaxy S22 (Family)",
     "profile_runs": 3,
-    "data": "C:\\Users\\rfs12\\Documents\\lpcvc2026\\data\\lpcvc_sample",
+    "data": "<repo>\\data\\lpcvc_sample",
     "exp": "s22-profile-candidates",
     "title": "S22 latency and on-device accuracy of all candidate models",
     "question": "Which candidate models fit the 35 ms S22 budget, what does each cost in latency, and does lowering S0's resolution actually save time on the NPU?"

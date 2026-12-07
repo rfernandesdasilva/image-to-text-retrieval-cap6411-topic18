@@ -14,7 +14,7 @@
     ],
     "device": "Samsung Galaxy S22 (Family)",
     "profile_runs": 3,
-    "data": "C:\\Users\\rfs12\\Documents\\lpcvc2026\\data\\lpcvc_sample",
+    "data": "<repo>\\data\\lpcvc_sample",
     "exp": "s22-ft-b-gelusig",
     "title": "QuickGELU-trained B on the S22",
     "question": "Does B fine-tuned with QuickGELU in place (025) keep the 12% S22 speedup and its accuracy on the phone, against a same-session erf control (010)?"

@@ -1,20 +1,22 @@
 
-===== 2026-11-29T23:54:59+00:00  .venv/python scripts/aihub_run.py --exp s22-b-pruned --title 'Depth-pruned QuickGELU B on the S22' --question 'How much S22 latency do 10- and 8-block image towers save over QuickGELU B (025, same-session control), and does accuracy hold on the phone?' --models 'mobileclip2-b+gelusig+drop5x10#checkpoints/033_ft-b-gelusig-prune10/model.pt' 'mobileclip2-b+gelusig+drop3x5x6x10#checkpoints/035_ft-b-gelusig-prune8/model.pt' 'mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt' --profile-runs 3
+===== 2026-11-29T23:54:59+00:00  .venv/python scripts/aihub_run.py --exp s22-b-pruned --title 'Depth-pruned QuickGELU B on the S22' --question 'How much S22 latency do 10- and 8-block image towers save over QuickGELU B (025, same-session control), and does accuracy hold on the phone?' --models 'mobileclip2-b+gelusig+drop5x10#checkpoints/033_ft-b-gelusig-prune10/model.pt' 'mobileclip2-b+gelusig+drop3x5x6x10
+#checkpoints/035_ft-b-gelusig-prune8/model.pt' 'mobileclip2-b+gelusig#checkpoints/025_ft-b-gelusig/model.pt' --profile-runs 3
 [experiment 037_s22-b-pruned] Depth-pruned QuickGELU B on the S22
 device=Samsung Galaxy S22 (Family)  datasets={'image': 'd9plzqzd2', 'text': 'd95pj8jz2'}
 exporting mobileclip2-b+gelusig+drop5x10#checkpoints/033_ft-b-gelusig-prune10/model.pt ...
 compile mobileclip2-b_gelusig_drop5x10_checkpoints_033_ft-b-gelusig-prune10_model.pt/image: https://workbench.aihub.qualcomm.com/jobs/jgj630v1p/
 compile mobileclip2-b_gelusig_drop5x10_checkpoints_033_ft-b-gelusig-prune10_model.pt/text: https://workbench.aihub.qualcomm.com/jobs/jpe06rd8g/
-exporting mobileclip2-b+gelusig+drop3x5x6x10#checkpoints/035_ft-b-gelusig-prune8/model.pt ...
+exporting mobileclip2-b+gelusig+drop3x5x6x10
+#checkpoints/035_ft-b-gelusig-prune8/model.pt ...
 Traceback (most recent call last):
-  File "C:\Users\rfs12\Documents\lpcvc2026\scripts\aihub_run.py", line 102, in main
+  File "<repo>\scripts\aihub_run.py", line 102, in main
     run(args, exp)
-  File "C:\Users\rfs12\Documents\lpcvc2026\scripts\aihub_run.py", line 120, in run
+  File "<repo>\scripts\aihub_run.py", line 120, in run
     export(m, onnx_dir)
-  File "C:\Users\rfs12\Documents\lpcvc2026\scripts\export_onnx.py", line 23, in export
+  File "<repo>\scripts\export_onnx.py", line 23, in export
     img_enc, txt_enc = build(model, "cpu")
                        ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\rfs12\Documents\lpcvc2026\lpcvc\models.py", line 256, in build
+  File "<repo>\lpcvc\models.py", line 256, in build
     raise KeyError(f"unknown model {name!r}")
 KeyError: "unknown model 'mobileclip2-b\\r'"
 

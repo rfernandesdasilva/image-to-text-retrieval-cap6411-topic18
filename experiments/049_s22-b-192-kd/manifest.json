@@ -13,7 +13,7 @@
     ],
     "device": "Samsung Galaxy S22 (Family)",
     "profile_runs": 3,
-    "data": "C:\\Users\\rfs12\\Documents\\lpcvc2026\\data\\lpcvc_sample",
+    "data": "<repo>\\data\\lpcvc_sample",
     "exp": "s22-b-192-kd",
     "title": "Recovery-distilled QuickGELU B at 192 px on the S22",
     "question": "Does recovery-distilled B+QuickGELU@192 (045) preserve 12.1 ms S22 latency and match FP32 accuracy on the phone?"

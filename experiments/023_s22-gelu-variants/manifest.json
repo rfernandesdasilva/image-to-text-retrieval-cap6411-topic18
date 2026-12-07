@@ -15,7 +15,7 @@
     ],
     "device": "Samsung Galaxy S22 (Family)",
     "profile_runs": 3,
-    "data": "C:\\Users\\rfs12\\Documents\\lpcvc2026\\data\\lpcvc_sample",
+    "data": "<repo>\\data\\lpcvc_sample",
     "exp": "s22-gelu-variants",
     "title": "GELU approximations on the S22 (fine-tuned B)",
     "question": "How much S22 latency does replacing erf GELU with the tanh or sigmoid approximation save in MobileCLIP2-B (image and text), measured against a same-session control?"

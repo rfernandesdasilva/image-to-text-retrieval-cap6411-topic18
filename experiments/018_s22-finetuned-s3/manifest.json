@@ -13,7 +13,7 @@
     ],
     "device": "Samsung Galaxy S22 (Family)",
     "profile_runs": 3,
-    "data": "C:\\Users\\rfs12\\Documents\\lpcvc2026\\data\\lpcvc_sample",
+    "data": "<repo>\\data\\lpcvc_sample",
     "exp": "s22-finetuned-s3",
     "title": "Fine-tuned MobileCLIP2-S3 on the Galaxy S22",
     "question": "Does the fine-tuned S3 (exp 017) stay under 35 ms with full on-device fidelity?"

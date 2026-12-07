@@ -4,49 +4,49 @@
       "model": "mobileclip2-b",
       "precision": "w8a8",
       "encoder": "image",
-      "error": "FileNotFoundError: no .onnx in downloaded C:\\Users\\rfs12\\Documents\\lpcvc2026\\exported\\mobileclip2-b\\w8a8\\image_encoder.onnx.onnx.zip"
+      "error": "FileNotFoundError: no .onnx in downloaded <repo>\\exported\\mobileclip2-b\\w8a8\\image_encoder.onnx.onnx.zip"
     },
     {
       "model": "mobileclip2-b",
       "precision": "w8a8",
       "encoder": "text",
-      "error": "FileNotFoundError: no .onnx in downloaded C:\\Users\\rfs12\\Documents\\lpcvc2026\\exported\\mobileclip2-b\\w8a8\\text_encoder.onnx.onnx.zip"
+      "error": "FileNotFoundError: no .onnx in downloaded <repo>\\exported\\mobileclip2-b\\w8a8\\text_encoder.onnx.onnx.zip"
     },
     {
       "model": "mobileclip2-b",
       "precision": "w8a16",
       "encoder": "image",
-      "error": "FileNotFoundError: no .onnx in downloaded C:\\Users\\rfs12\\Documents\\lpcvc2026\\exported\\mobileclip2-b\\w8a16\\image_encoder.onnx.onnx.zip"
+      "error": "FileNotFoundError: no .onnx in downloaded <repo>\\exported\\mobileclip2-b\\w8a16\\image_encoder.onnx.onnx.zip"
     },
     {
       "model": "mobileclip2-b",
       "precision": "w8a16",
       "encoder": "text",
-      "error": "FileNotFoundError: no .onnx in downloaded C:\\Users\\rfs12\\Documents\\lpcvc2026\\exported\\mobileclip2-b\\w8a16\\text_encoder.onnx.onnx.zip"
+      "error": "FileNotFoundError: no .onnx in downloaded <repo>\\exported\\mobileclip2-b\\w8a16\\text_encoder.onnx.onnx.zip"
     },
     {
       "model": "mobileclip2-s0",
       "precision": "w8a8",
       "encoder": "image",
-      "error": "FileNotFoundError: no .onnx in downloaded C:\\Users\\rfs12\\Documents\\lpcvc2026\\exported\\mobileclip2-s0\\w8a8\\image_encoder.onnx.onnx.zip"
+      "error": "FileNotFoundError: no .onnx in downloaded <repo>\\exported\\mobileclip2-s0\\w8a8\\image_encoder.onnx.onnx.zip"
     },
     {
       "model": "mobileclip2-s0",
       "precision": "w8a8",
       "encoder": "text",
-      "error": "FileNotFoundError: no .onnx in downloaded C:\\Users\\rfs12\\Documents\\lpcvc2026\\exported\\mobileclip2-s0\\w8a8\\text_encoder.onnx.onnx.zip"
+      "error": "FileNotFoundError: no .onnx in downloaded <repo>\\exported\\mobileclip2-s0\\w8a8\\text_encoder.onnx.onnx.zip"
     },
     {
       "model": "mobileclip2-s0",
       "precision": "w8a16",
       "encoder": "image",
-      "error": "FileNotFoundError: no .onnx in downloaded C:\\Users\\rfs12\\Documents\\lpcvc2026\\exported\\mobileclip2-s0\\w8a16\\image_encoder.onnx.onnx.zip"
+      "error": "FileNotFoundError: no .onnx in downloaded <repo>\\exported\\mobileclip2-s0\\w8a16\\image_encoder.onnx.onnx.zip"
     },
     {
       "model": "mobileclip2-s0",
       "precision": "w8a16",
       "encoder": "text",
-      "error": "FileNotFoundError: no .onnx in downloaded C:\\Users\\rfs12\\Documents\\lpcvc2026\\exported\\mobileclip2-s0\\w8a16\\text_encoder.onnx.onnx.zip"
+      "error": "FileNotFoundError: no .onnx in downloaded <repo>\\exported\\mobileclip2-s0\\w8a16\\text_encoder.onnx.onnx.zip"
     }
   ],
   "combinations": [

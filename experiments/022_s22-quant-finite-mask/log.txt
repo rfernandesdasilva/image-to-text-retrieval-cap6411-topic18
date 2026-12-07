@@ -3,9 +3,9 @@
 [experiment 022_s22-quant-finite-mask] B text encoder PTQ with a finite causal mask
 quantize mobileclip2-b+fmask/text/w8a16: https://workbench.aihub.qualcomm.com/jobs/jp3rryrzp/
 quantize mobileclip2-b+fmask/text/w8a8: https://workbench.aihub.qualcomm.com/jobs/jgo99j9dg/
-Downloaded model to C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-b+fmask\w8a16\text_encoder.onnx.onnx.zip
+Downloaded model to <repo>\exported\mobileclip2-b+fmask\w8a16\text_encoder.onnx.onnx.zip
 compile mobileclip2-b+fmask/text/w8a16: https://workbench.aihub.qualcomm.com/jobs/j5qddjnmg/
-Downloaded model to C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-b+fmask\w8a8\text_encoder.onnx.onnx.zip
+Downloaded model to <repo>\exported\mobileclip2-b+fmask\w8a8\text_encoder.onnx.onnx.zip
 compile mobileclip2-b+fmask/text/w8a8: https://workbench.aihub.qualcomm.com/jobs/jp3rrkj3p/
 [31m
 ===WARNING===

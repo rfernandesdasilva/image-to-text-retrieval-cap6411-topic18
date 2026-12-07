@@ -27,7 +27,7 @@
     "wd": 0.1,
     "warmup": 0.1,
     "sources": null,
-    "train_file": "C:\\Users\\rfs12\\Documents\\lpcvc2026\\data\\train_refmix\\train.jsonl",
+    "train_file": "<repo>\\data\\train_refmix\\train.jsonl",
     "freeze": "none",
     "chunk": 0,
     "seed": 0,

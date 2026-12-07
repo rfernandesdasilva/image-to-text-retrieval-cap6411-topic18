@@ -16,7 +16,7 @@
     ],
     "device": "Samsung Galaxy S22 (Family)",
     "profile_runs": 3,
-    "data": "C:\\Users\\rfs12\\Documents\\lpcvc2026\\data\\lpcvc_sample",
+    "data": "<repo>\\data\\lpcvc_sample",
     "exp": "s22-clip-quickgelu-baseline",
     "title": "True official OpenAI CLIP (QuickGELU) baseline on S22",
     "question": "What is the S22 QNN latency and on-device accuracy of the true official OpenAI CLIP ViT-B/16 (QuickGELU) baseline vs erf CLIP and QuickGELU-trained B (same-session control)?"

@@ -14,7 +14,7 @@
     ],
     "device": "Samsung Galaxy S22 (Family)",
     "profile_runs": 3,
-    "data": "C:\\Users\\rfs12\\Documents\\lpcvc2026\\data\\lpcvc_sample",
+    "data": "<repo>\\data\\lpcvc_sample",
     "exp": "s22-profile-large",
     "title": "S22 latency of the larger MobileCLIP2 models (S3, S4)",
     "question": "Do MobileCLIP2-S3 and S4 fit the 35 ms S22 budget?"

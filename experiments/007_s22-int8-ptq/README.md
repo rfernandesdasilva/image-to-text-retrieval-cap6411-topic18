@@ -19,14 +19,14 @@ How much S22 latency do w8a8 and w8a16 PTQ save for B (accuracy entry) and S0 (s
 
 | Model | Precision | Encoder | S22 ms (fp32 ms) | Peak MiB | QDQ ONNX MiB | cos(device, fp32) min / mean | cos(device, ORT QDQ) min |
 |---|---|---|---|---|---|---|---|
-| mobileclip2-b | w8a8 | image | failed: FileNotFoundError: no .onnx in downloaded C:\Users\rfs12\Documents\lpcvc2026\exported\mobi | | | | |
-| mobileclip2-b | w8a8 | text | failed: FileNotFoundError: no .onnx in downloaded C:\Users\rfs12\Documents\lpcvc2026\exported\mobi | | | | |
-| mobileclip2-b | w8a16 | image | failed: FileNotFoundError: no .onnx in downloaded C:\Users\rfs12\Documents\lpcvc2026\exported\mobi | | | | |
-| mobileclip2-b | w8a16 | text | failed: FileNotFoundError: no .onnx in downloaded C:\Users\rfs12\Documents\lpcvc2026\exported\mobi | | | | |
-| mobileclip2-s0 | w8a8 | image | failed: FileNotFoundError: no .onnx in downloaded C:\Users\rfs12\Documents\lpcvc2026\exported\mobi | | | | |
-| mobileclip2-s0 | w8a8 | text | failed: FileNotFoundError: no .onnx in downloaded C:\Users\rfs12\Documents\lpcvc2026\exported\mobi | | | | |
-| mobileclip2-s0 | w8a16 | image | failed: FileNotFoundError: no .onnx in downloaded C:\Users\rfs12\Documents\lpcvc2026\exported\mobi | | | | |
-| mobileclip2-s0 | w8a16 | text | failed: FileNotFoundError: no .onnx in downloaded C:\Users\rfs12\Documents\lpcvc2026\exported\mobi | | | | |
+| mobileclip2-b | w8a8 | image | failed: FileNotFoundError: no .onnx in downloaded <repo>\exported\mobi | | | | |
+| mobileclip2-b | w8a8 | text | failed: FileNotFoundError: no .onnx in downloaded <repo>\exported\mobi | | | | |
+| mobileclip2-b | w8a16 | image | failed: FileNotFoundError: no .onnx in downloaded <repo>\exported\mobi | | | | |
+| mobileclip2-b | w8a16 | text | failed: FileNotFoundError: no .onnx in downloaded <repo>\exported\mobi | | | | |
+| mobileclip2-s0 | w8a8 | image | failed: FileNotFoundError: no .onnx in downloaded <repo>\exported\mobi | | | | |
+| mobileclip2-s0 | w8a8 | text | failed: FileNotFoundError: no .onnx in downloaded <repo>\exported\mobi | | | | |
+| mobileclip2-s0 | w8a16 | image | failed: FileNotFoundError: no .onnx in downloaded <repo>\exported\mobi | | | | |
+| mobileclip2-s0 | w8a16 | text | failed: FileNotFoundError: no .onnx in downloaded <repo>\exported\mobi | | | | |
 
 ### Image × text precision combinations
 

@@ -13,7 +13,7 @@
     ],
     "device": "Samsung Galaxy S22 (Family)",
     "profile_runs": 3,
-    "data": "C:\\Users\\rfs12\\Documents\\lpcvc2026\\data\\lpcvc_sample",
+    "data": "<repo>\\data\\lpcvc_sample",
     "exp": "s22-finetuned-b",
     "title": "Fine-tuned MobileCLIP2-B on the Galaxy S22",
     "question": "Does the fine-tuned B (exp 010) keep its latency and on-device fidelity on the S22?"

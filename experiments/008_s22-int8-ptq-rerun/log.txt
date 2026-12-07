@@ -17,21 +17,21 @@ reusing quantize job jgz003z45 for mobileclip2-s0_image_w8a16
 quantize mobileclip2-s0/image/w8a16: https://workbench.aihub.qualcomm.com/jobs/jgz003z45/
 reusing quantize job j5wrrey4p for mobileclip2-s0_text_w8a16
 quantize mobileclip2-s0/text/w8a16: https://workbench.aihub.qualcomm.com/jobs/j5wrrey4p/
-Downloaded model to C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-b\w8a8\image_encoder.onnx.onnx.zip
+Downloaded model to <repo>\exported\mobileclip2-b\w8a8\image_encoder.onnx.onnx.zip
 compile mobileclip2-b/image/w8a8: https://workbench.aihub.qualcomm.com/jobs/jp2zzko6p/
-Downloaded model to C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-b\w8a8\text_encoder.onnx.onnx.zip
+Downloaded model to <repo>\exported\mobileclip2-b\w8a8\text_encoder.onnx.onnx.zip
 compile mobileclip2-b/text/w8a8: https://workbench.aihub.qualcomm.com/jobs/jpyyy180p/
-Downloaded model to C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-b\w8a16\image_encoder.onnx.onnx.zip
+Downloaded model to <repo>\exported\mobileclip2-b\w8a16\image_encoder.onnx.onnx.zip
 compile mobileclip2-b/image/w8a16: https://workbench.aihub.qualcomm.com/jobs/jp0xxz90p/
-Downloaded model to C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-b\w8a16\text_encoder.onnx.onnx.zip
+Downloaded model to <repo>\exported\mobileclip2-b\w8a16\text_encoder.onnx.onnx.zip
 compile mobileclip2-b/text/w8a16: https://workbench.aihub.qualcomm.com/jobs/jp8kkqrqp/
-Downloaded model to C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-s0\w8a8\image_encoder.onnx.onnx.zip
+Downloaded model to <repo>\exported\mobileclip2-s0\w8a8\image_encoder.onnx.onnx.zip
 compile mobileclip2-s0/image/w8a8: https://workbench.aihub.qualcomm.com/jobs/jgkkke0vg/
-Downloaded model to C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-s0\w8a8\text_encoder.onnx.onnx.zip
+Downloaded model to <repo>\exported\mobileclip2-s0\w8a8\text_encoder.onnx.onnx.zip
 compile mobileclip2-s0/text/w8a8: https://workbench.aihub.qualcomm.com/jobs/jglqqv82p/
-Downloaded model to C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-s0\w8a16\image_encoder.onnx.onnx.zip
+Downloaded model to <repo>\exported\mobileclip2-s0\w8a16\image_encoder.onnx.onnx.zip
 compile mobileclip2-s0/image/w8a16: https://workbench.aihub.qualcomm.com/jobs/j5600ymn5/
-Downloaded model to C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-s0\w8a16\text_encoder.onnx.onnx.zip
+Downloaded model to <repo>\exported\mobileclip2-s0\w8a16\text_encoder.onnx.onnx.zip
 compile mobileclip2-s0/text/w8a16: https://workbench.aihub.qualcomm.com/jobs/jp3rrj7mp/
 [31m
 ===WARNING===

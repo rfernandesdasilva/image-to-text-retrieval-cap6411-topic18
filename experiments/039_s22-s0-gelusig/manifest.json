@@ -14,7 +14,7 @@
     ],
     "device": "Samsung Galaxy S22 (Family)",
     "profile_runs": 3,
-    "data": "C:\\Users\\rfs12\\Documents\\lpcvc2026\\data\\lpcvc_sample",
+    "data": "<repo>\\data\\lpcvc_sample",
     "exp": "s22-s0-gelusig",
     "title": "QuickGELU-trained S0 on the S22",
     "question": "Does S0 fine-tuned with QuickGELU keep its accuracy on the phone and run faster than fine-tuned S0 (015, same-session control)?"

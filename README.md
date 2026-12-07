@@ -1,6 +1,6 @@
-# On-Device Image–Text Retrieval for LPCVC 2026 Track 1
+# Hardware-Guided Optimization of On-Device Image–Text Retrieval for LPCVC 2026 Track 1
 
-CAP 6411 Computer Vision Systems (Fall 2026), Topic 18.  
+CAP 6411 Computer Vision Systems (Fall 2026), Group 15, Topic 18.  
 Rafael Fernandes da Silva, Erick Castillo, Carl Augustin (University of Central Florida).
 
 ## Overview
@@ -26,6 +26,8 @@ conda create -p ./.venv python=3.11 -y          # or python -m venv .venv
 .venv/python -m pip install -r requirements.txt
 ```
 
+The commands below use `.venv/python`, which is where `conda create -p` puts Python on Windows. With a plain `python -m venv .venv`, use `.venv/Scripts/python` on Windows or `.venv/bin/python` on macOS/Linux instead.
+
 ### Build Datasets
 All evaluation splits use pinned HuggingFace revisions and assert zero image overlap with `splits/reserved_coco_train2014_ids.txt`:
 ```bash
@@ -41,6 +43,7 @@ For on-device Samsung Galaxy S22 profiling via Qualcomm AI Hub, configure your A
 ```powershell
 & .\scripts\configure_aihub.ps1
 ```
+On macOS/Linux (or any shell), run `qai-hub configure --api_token <your token>` instead.
 
 ## Reproducing the Main Numbers
 

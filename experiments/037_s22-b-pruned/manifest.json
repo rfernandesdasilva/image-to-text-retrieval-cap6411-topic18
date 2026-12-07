@@ -16,7 +16,7 @@
     ],
     "device": "Samsung Galaxy S22 (Family)",
     "profile_runs": 3,
-    "data": "C:\\Users\\rfs12\\Documents\\lpcvc2026\\data\\lpcvc_sample",
+    "data": "<repo>\\data\\lpcvc_sample",
     "exp": "s22-b-pruned",
     "title": "Depth-pruned and distilled QuickGELU B on the S22",
     "question": "How much S22 latency do 10- and 8-block image towers save over QuickGELU B (025, same-session control), and does accuracy hold on the phone?"

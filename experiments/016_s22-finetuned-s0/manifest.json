@@ -13,7 +13,7 @@
     ],
     "device": "Samsung Galaxy S22 (Family)",
     "profile_runs": 3,
-    "data": "C:\\Users\\rfs12\\Documents\\lpcvc2026\\data\\lpcvc_sample",
+    "data": "<repo>\\data\\lpcvc_sample",
     "exp": "s22-finetuned-s0",
     "title": "Fine-tuned MobileCLIP2-S0 on the Galaxy S22",
     "question": "Does the fine-tuned S0 (exp 015) keep its ~10 ms latency and on-device fidelity after reparameterization?"

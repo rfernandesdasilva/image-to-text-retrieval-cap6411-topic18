@@ -10,21 +10,21 @@ quantize mobileclip2-s0/image/w8a8: https://workbench.aihub.qualcomm.com/jobs/jg
 quantize mobileclip2-s0/text/w8a8: https://workbench.aihub.qualcomm.com/jobs/jpennd68p/
 quantize mobileclip2-s0/image/w8a16: https://workbench.aihub.qualcomm.com/jobs/jgz003z45/
 quantize mobileclip2-s0/text/w8a16: https://workbench.aihub.qualcomm.com/jobs/j5wrrey4p/
-Downloaded model to C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-b\w8a8\image_encoder.onnx.onnx.zip
-!! mobileclip2-b/image/w8a8: FileNotFoundError: no .onnx in downloaded C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-b\w8a8\image_encoder.onnx.onnx.zip
-Downloaded model to C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-b\w8a8\text_encoder.onnx.onnx.zip
-!! mobileclip2-b/text/w8a8: FileNotFoundError: no .onnx in downloaded C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-b\w8a8\text_encoder.onnx.onnx.zip
-Downloaded model to C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-b\w8a16\image_encoder.onnx.onnx.zip
-!! mobileclip2-b/image/w8a16: FileNotFoundError: no .onnx in downloaded C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-b\w8a16\image_encoder.onnx.onnx.zip
-Downloaded model to C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-b\w8a16\text_encoder.onnx.onnx.zip
-!! mobileclip2-b/text/w8a16: FileNotFoundError: no .onnx in downloaded C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-b\w8a16\text_encoder.onnx.onnx.zip
-Downloaded model to C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-s0\w8a8\image_encoder.onnx.onnx.zip
-!! mobileclip2-s0/image/w8a8: FileNotFoundError: no .onnx in downloaded C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-s0\w8a8\image_encoder.onnx.onnx.zip
-Downloaded model to C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-s0\w8a8\text_encoder.onnx.onnx.zip
-!! mobileclip2-s0/text/w8a8: FileNotFoundError: no .onnx in downloaded C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-s0\w8a8\text_encoder.onnx.onnx.zip
-Downloaded model to C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-s0\w8a16\image_encoder.onnx.onnx.zip
-!! mobileclip2-s0/image/w8a16: FileNotFoundError: no .onnx in downloaded C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-s0\w8a16\image_encoder.onnx.onnx.zip
-Downloaded model to C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-s0\w8a16\text_encoder.onnx.onnx.zip
-!! mobileclip2-s0/text/w8a16: FileNotFoundError: no .onnx in downloaded C:\Users\rfs12\Documents\lpcvc2026\exported\mobileclip2-s0\w8a16\text_encoder.onnx.onnx.zip
+Downloaded model to <repo>\exported\mobileclip2-b\w8a8\image_encoder.onnx.onnx.zip
+!! mobileclip2-b/image/w8a8: FileNotFoundError: no .onnx in downloaded <repo>\exported\mobileclip2-b\w8a8\image_encoder.onnx.onnx.zip
+Downloaded model to <repo>\exported\mobileclip2-b\w8a8\text_encoder.onnx.onnx.zip
+!! mobileclip2-b/text/w8a8: FileNotFoundError: no .onnx in downloaded <repo>\exported\mobileclip2-b\w8a8\text_encoder.onnx.onnx.zip
+Downloaded model to <repo>\exported\mobileclip2-b\w8a16\image_encoder.onnx.onnx.zip
+!! mobileclip2-b/image/w8a16: FileNotFoundError: no .onnx in downloaded <repo>\exported\mobileclip2-b\w8a16\image_encoder.onnx.onnx.zip
+Downloaded model to <repo>\exported\mobileclip2-b\w8a16\text_encoder.onnx.onnx.zip
+!! mobileclip2-b/text/w8a16: FileNotFoundError: no .onnx in downloaded <repo>\exported\mobileclip2-b\w8a16\text_encoder.onnx.onnx.zip
+Downloaded model to <repo>\exported\mobileclip2-s0\w8a8\image_encoder.onnx.onnx.zip
+!! mobileclip2-s0/image/w8a8: FileNotFoundError: no .onnx in downloaded <repo>\exported\mobileclip2-s0\w8a8\image_encoder.onnx.onnx.zip
+Downloaded model to <repo>\exported\mobileclip2-s0\w8a8\text_encoder.onnx.onnx.zip
+!! mobileclip2-s0/text/w8a8: FileNotFoundError: no .onnx in downloaded <repo>\exported\mobileclip2-s0\w8a8\text_encoder.onnx.onnx.zip
+Downloaded model to <repo>\exported\mobileclip2-s0\w8a16\image_encoder.onnx.onnx.zip
+!! mobileclip2-s0/image/w8a16: FileNotFoundError: no .onnx in downloaded <repo>\exported\mobileclip2-s0\w8a16\image_encoder.onnx.onnx.zip
+Downloaded model to <repo>\exported\mobileclip2-s0\w8a16\text_encoder.onnx.onnx.zip
+!! mobileclip2-s0/text/w8a16: FileNotFoundError: no .onnx in downloaded <repo>\exported\mobileclip2-s0\w8a16\text_encoder.onnx.onnx.zip
 local embeddings done for mobileclip2-b
 local embeddings done for mobileclip2-s0

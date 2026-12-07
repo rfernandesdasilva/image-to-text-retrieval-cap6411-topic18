@@ -13,7 +13,7 @@
     ],
     "device": "Samsung Galaxy S22 (Family)",
     "profile_runs": 1,
-    "data": "C:\\Users\\rfs12\\Documents\\lpcvc2026\\data\\lpcvc_sample",
+    "data": "<repo>\\data\\lpcvc_sample",
     "exp": "s22-smoke-test",
     "title": "AI Hub pipeline smoke test on the S22",
     "question": "Does the compile -> profile -> inference -> score pipeline work end to end on the Galaxy S22 with QNN?"
